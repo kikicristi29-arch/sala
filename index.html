@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<title>Sala de acasă</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Antrenament acasă, mese și progres.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040705">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sala">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#101612;--ink:#f1f6f2;--mut:#a9b6ad;--line:#2c3831;--soft:#1a231d;--f:#2be56b;--on:#041008;--bn:#829087}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:38px}h2{font-size:28px;margin:30px 0 10px}h3{font-size:22px}
+p{margin:6px 0}small,.mut{color:var(--mut);font-size:14px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--f);color:var(--on);padding:18px 0 22px}
+.in{max-width:680px;margin:auto;padding-inline:18px}
+.pick{display:flex;gap:8px;margin:12px 0 4px}
+.pick button{flex:1;border:2px solid var(--on);font-weight:600}
+.pick button[aria-pressed=true]{background:var(--on);color:var(--f)}
+#fig{display:block;width:100%;max-height:300px}
+.pl{display:block;margin:4px auto 0;padding:0 14px;font-size:14px;text-decoration:underline;text-underline-offset:3px}.dots{display:flex;gap:4px}.dots button{flex:1;padding:0}.dots i{display:block;height:6px;border-radius:3px;background:var(--on);opacity:.35}
+.dots .ok i{opacity:.75}.dots [aria-current=true] i{opacity:1;height:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.set{display:grid;grid-template-columns:28px 1fr 1fr 56px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.set label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:8px;padding-right:10px;color:var(--mut);font-size:14px}
+.set input,.w input{width:100%;height:48px;border:0;background:none;text-align:center;font-size:21px;font-weight:600;color:var(--ink)}
+.tick{width:52px;height:48px;border:2px solid var(--mut);display:grid;place-items:center}
+.tick svg{width:26px;opacity:.25}.tick[aria-pressed=true]{background:var(--f);border-color:var(--f);color:var(--on)}.tick[aria-pressed=true] svg{opacity:1}
+.main{background:var(--f);color:var(--on);font-weight:600;padding:0 20px;min-height:52px}
+.sec{border:2px solid var(--line);padding:0 16px;font-weight:600}
+.act{display:flex;gap:10px;margin:18px 0}.act button{flex:1}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.tot{display:flex;gap:28px;margin-top:14px}.big{font-size:46px}.tot div{font-size:15px}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--on) 30%,transparent);margin-top:14px;overflow:hidden}.bar i{transition:width .5s;display:block;height:100%;background:var(--on)}
+.meal{display:grid;grid-template-columns:1fr 56px;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.meal .sec{justify-self:start}
+.w{display:flex;gap:10px}.w label{flex:1;display:flex;align-items:center;background:var(--soft);border-radius:8px;padding-right:14px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0);z-index:2}
+nav button{flex:1;min-height:58px;font-weight:600;color:var(--mut);border-radius:0;border-top:4px solid transparent}
+nav [aria-current=true]{color:var(--ink);border-color:var(--f)}
+#rest,#toast{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:656px;margin:auto;background:#171717;color:#fff;border-radius:12px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:8px;z-index:3;border:1px solid #555}
+#rest b{font:700 34px "Barlow Condensed",sans-serif;flex:1;font-variant-numeric:tabular-nums}#rest button,#toast button{padding:0 14px;background:#383838;color:#fff}
+#toast span{flex:1}[hidden]{display:none!important}
+
+header{--f:#040705;--on:#2be56b}header h1,header p,header .tot div{color:#f1f6f2}header .big{color:#2be56b}
+body{padding-bottom:170px}
+h1,.big{font-style:italic;font-weight:800}h1{font-size:clamp(38px,11vw,54px);line-height:.98;text-wrap:balance}h2{font-size:32px;font-style:italic;font-weight:800}h3{font-size:24px}.big{font-size:54px;line-height:1}
+header{position:relative;overflow:hidden;padding:22px 0 52px;transition:background-color .35s}
+header .in{position:relative}
+header::before{content:"";position:absolute;left:50%;top:46%;width:1600px;height:1600px;margin:-800px;background:repeating-conic-gradient(color-mix(in srgb,var(--on) 9%,transparent) 0 9deg,transparent 9deg 18deg);animation:spin 70s linear infinite}
+header+.in{position:relative;max-width:none;margin-top:-28px;padding:24px max(18px,calc(50% - 322px)) 0;background:var(--bg);border-radius:28px 28px 0 0}
+#fig{max-height:330px;touch-action:pan-y}
+#fig text{font:italic 800 122px "Barlow Condensed",Impact,sans-serif;fill:var(--on);opacity:.2}
+.dots{align-items:center;gap:5px;height:76px;margin-top:6px;position:relative}
+.dots::before{content:"";position:absolute;left:4px;right:4px;height:12px;border-radius:6px;background:var(--on);opacity:.45}
+.dots u{flex:1.5}
+.dots button{position:relative;height:var(--h);border-radius:9px;overflow:hidden;border:2px solid var(--on);background:var(--f);flex:1;transition:transform .2s}
+.dots i,.dots .ok i,.dots [aria-current=true] i{position:absolute;inset:0;height:auto;border-radius:0;opacity:1;background:var(--on);transform:scaleY(var(--k));transform-origin:bottom;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.dots button[aria-current=true]{transform:scale(1.14);outline:3px solid var(--on);outline-offset:2px}
+.pl{opacity:.95}
+button{transition:transform .12s}button:active{transform:scale(.94)}
+.main,.sec,.pick button{border-radius:14px;min-height:52px;font-size:17px}.set label,.w label,.tick{border-radius:14px}.meal .sec{min-height:44px}
+.set{border:0;padding:5px 0}.set input{height:54px;font-size:24px}.tick{height:54px}
+.set.now label{box-shadow:inset 0 0 0 2px var(--ink)}
+.go header h1,.go header p,.go .tot{animation:slide .4s cubic-bezier(.2,.9,.3,1) both}.go #fig{animation:slide .5s cubic-bezier(.2,.9,.3,1) both}
+.go header+.in{animation:rise .45s cubic-bezier(.2,.9,.3,1) both}
+.back{--dx:-70px}.pop{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes slide{from{transform:translateX(var(--dx,70px)) skewX(-6deg)}}@keyframes rise{from{transform:translateY(60px)}}@keyframes pop{0%{transform:scale(.6)}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0 6px}
+.days button{padding:6px 0;border-radius:14px;background:#1c2720;color:#f1f6f2;line-height:1.15;font-weight:600;font-size:15px;min-height:62px}.days b{display:block;font:italic 800 24px/1 "Barlow Condensed",sans-serif}
+.days button[aria-pressed=true]{background:var(--on);color:var(--f);transform:translateY(-4px)}
+.meal{grid-template-columns:76px 1fr 56px;border:0;background:var(--soft);border-radius:20px;padding:14px;margin:12px 0}
+.meal>svg{width:76px;grid-row:1/3}.meal .sec{grid-column:2;border-color:var(--mut)}.meal.ok h3{text-decoration:line-through;text-decoration-thickness:2px}
+.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{to{transform:translateY(-5px)}}
+.wk{display:block;width:100%;text-align:start;padding:12px 14px;border-radius:16px;margin:8px 0;background:var(--soft)}.wk[aria-pressed=true]{background:var(--f);color:var(--on)}.wk[aria-pressed=true] small{color:inherit}.wk b{font:italic 800 24px/1.1 "Barlow Condensed",sans-serif}.wk span{display:block;font-size:15px}
+.buy{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 22px}.buy button{display:flex;align-items:center;gap:10px;text-align:start;border-bottom:1px solid var(--line);border-radius:0}.buy span{flex:1}.buy i{width:24px;height:24px;border:2px solid var(--mut);border-radius:7px;flex:none;display:grid;place-items:center;color:transparent}.buy svg{width:16px}
+.buy [aria-pressed=true]{color:var(--mut);text-decoration:line-through}.buy [aria-pressed=true] i{background:var(--f);border-color:var(--f);color:var(--on)}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:6px;gap:4px;border:0;border-radius:24px;background:#040705;box-shadow:0 0 0 1px #34443a}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:18px;color:#d5d5d5;font-size:14px;min-height:56px}nav svg{width:24px;height:24px}
+nav [aria-current=true]{background:var(--f);color:var(--on)}
+#rest,#toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));border-radius:20px;overflow:hidden}
+#rest{background:#171717;padding:10px 10px 10px 18px}#rest>*{position:relative}#rest>i{position:absolute;inset:0;background:#0d7a37;transform-origin:left;transition:transform .25s linear}
+#rest b{font:italic 800 48px/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 0 5px #000,0 0 2px #000}#rest button,#toast button{border-radius:12px}
+#win{position:fixed;inset:0;z-index:5;background:var(--f);color:var(--on);display:grid;place-content:center;gap:14px;padding:24px;text-align:center;overflow:hidden}
+#win h1{font-size:88px}#win>*{position:relative}#win .tot{justify-content:center}#win .main{background:var(--on);color:var(--f)}#win .sec{border-color:var(--on)}
+#win>s{position:absolute;top:-90px;border-radius:50%;border:12px solid #171717;outline:2px solid #fff;outline-offset:-2px;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 200px))}}
+.still *,.still *::before{animation:none!important;transition:none!important}
+.sub{display:block;font:italic 800 24px/1.1 "Barlow Condensed",sans-serif;margin-bottom:2px}
+.days .rest{opacity:.6}.days .done b::after{content:"";display:block;width:18px;height:4px;border-radius:2px;background:currentColor;margin:4px auto 0}
+.pl{font-size:15px;margin:0 0 0 -14px;color:var(--ink)}#win>s{opacity:.28}
+body::after{content:"";position:fixed;inset:auto 0 0;height:calc(44px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:1}
+.wk .mi{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:16px}.mi svg{width:38px;flex:none}
+.time{display:flex;align-items:center;gap:10px;margin:18px 0 -4px}.time b{font:italic 800 30px/1 "Barlow Condensed",sans-serif;color:var(--f)}.time span{background:var(--f);color:var(--on);font-weight:600;font-size:14px;border-radius:8px;padding:1px 9px}
+.nx .meal{box-shadow:0 0 0 2px var(--f)}.meal .why{color:var(--mut);font-size:15px}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}.hr select{font:italic 800 26px "Barlow Condensed",sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--f);background:var(--soft);color:var(--ink)}
+#clip{display:grid;place-items:center;min-height:240px;margin:12px 0 4px}#clip video{display:block;max-width:100%;max-height:min(420px,56vh);border-radius:20px;background:#000}
+.up{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--f);border-radius:14px;font-weight:600;padding:0 16px;cursor:pointer;position:relative}.up input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.up:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+header{padding-top:calc(22px + env(safe-area-inset-top,0px))}#in{width:100%;min-height:90px;font:16px/1.4 Barlow,sans-serif;background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px}button,nav{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+</style></head><body data-w="A">
+<main id="app"></main>
+<div id="win" role="dialog" aria-label="Antrenament salvat" hidden></div>
+<div id="rest" hidden><i id="rf"></i><b id="rt" role="timer"></b><button data-a="more">+30 s</button><button data-a="skip">Gata</button></div>
+<div id="toast" role="status" hidden></div>
+<nav id="nav"><button data-tab="azi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4M6 6v12M6 12h12M18 6v12M22 10v4"/></svg>Antrenament</button><button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-3 2-4 6-3 10h3"/></svg>Mâncare</button><button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10M15 5h6v6"/></svg>Progres</button></nav>
+<script>
+{
+// ---------- Exerciții. Poziție: șold x,y, unghi trunchi, picior, mână, [picior 2], [mână 2]
+const E={
+incp:{n:'Împins pe banca înclinată',m:'pieptul de sus, umeri',s:3,r:[8,12],inc:1,p:[[104,94,145,136,126,82,41],[104,94,145,136,126,85,63]],t:['Pune spătarul la circa 30 de grade, adică puțin ridicat.','Coboară ganterele lângă partea de sus a pieptului.','Împinge drept în sus, cu omoplații lipiți de bancă.']},
+incc:{n:'Flexii pentru biceps pe banca înclinată',m:'biceps',s:3,r:[10,15],inc:1,p:[[104,94,125,136,126,84,97],[104,94,125,136,126,101,57]],t:['Pune spătarul la circa 60 de grade și lasă brațele să atârne.','Ridică ganterele fără să muți coatele în față.','Coboară în 2-3 secunde, până jos.']},
+legcurl:{n:'Flexii pentru spatele coapsei, pe bancă',m:'spatele coapsei',s:3,r:[10,15],one:1,flat:1,kn:1,fd:1,b:[50,130],p:[[112,94,180,166,95,67,108],[112,94,180,143,67,67,108]],t:['Culcat pe burtă, genunchii chiar la marginea băncii.','Prinde o ganteră ușoară între tălpi. Începe fără greutate, până o ții sigur.','Ridică tălpile spre tine și coboară foarte încet.']},
+wall:{n:'Scaunul la perete',m:'coapse, partea din față',s:3,r:[20,45],sec:1,wall:1,p:[[82,80,90,109,126,98,73],[82,99,90,109,126,100,93]],t:['Spatele lipit de perete, tălpile la un pas în față.','Coboară până când coapsele sunt aproape drepte.','Ține poziția și respiră. Mai sus e mai ușor.']},
+close:{n:'Împins pe bancă, palmele față în față',m:'piept, triceps',s:3,r:[8,12],b:[55,130],p:[[118,94,180,142,126,82,61],[118,94,180,142,126,87,80]],t:['Ține ganterele apropiate, cu palmele una spre alta.','Coboară cu coatele pe lângă corp.','Împinge în sus fără să lovești ganterele.']},
+heel:{n:'Genuflexiuni cu călcâiele ridicate',m:'coapse, partea din față',s:3,r:[8,12],one:1,toe:1,block:1,p:[[100,68,90,100,120,114,45],[87,99,77,100,120,109,79]],t:['Pune călcâiele pe o carte groasă, care nu alunecă.','Ține gantera la piept și trunchiul cât mai drept.','Lasă genunchii să meargă în față și coboară încet.']},
+goblet:{n:'Genuflexiuni cu gantera la piept',m:'coapse',s:3,r:[8,12],one:1,p:[[100,73,88,100,126,114,50],[82,104,62,100,126,112,86]],t:['Ține o ganteră vertical, lipită de piept.','Coboară ca și cum te-ai așeza pe un scaun, cu spatele drept.','Călcâiele rămân pe podea.']},
+bench:{n:'Împins pe bancă',m:'piept, triceps',s:3,r:[8,12],b:[55,130],p:[[118,94,180,142,126,82,61],[118,94,180,142,126,87,80]],t:['Tălpile pe podea, omoplații strânși pe bancă.','Coboară ganterele lângă piept, coatele puțin spre corp.','Împinge în sus fără să lovești ganterele.']},
+row1:{n:'Ramat cu o mână',m:'spate, biceps',s:3,r:[8,12],side:1,b:[52,138],p:[[78,72,8,74,126,114,100,60,97,120,99],[78,72,8,74,126,101,79,60,97,120,99]],t:['Un genunchi și o mână pe bancă, spatele drept.','Trage gantera spre șold, nu spre umăr.','Coboară încet. Fă apoi și partea cealaltă.']},
+rdl:{n:'Îndreptări românești',m:'spatele coapsei, fese',s:3,r:[10,12],p:[[100,73,90,100,126,104,70],[84,78,20,100,126,110,99]],t:['Genunchii ușor îndoiți, împinge fundul în spate.','Ganterele alunecă pe lângă picioare până sub genunchi.','Spatele rămâne drept. Dacă se rotunjește, oprește-te mai sus.']},
+curl:{n:'Flexii pentru biceps',m:'biceps',s:3,r:[10,15],p:[[100,73,90,100,126,102,70],[100,73,90,100,126,113,45]],t:['Stai în picioare, coatele lipite de corp.','Ridică fără să te legeni.','Coboară în 2-3 secunde.']},
+plank:{n:'Plank pe antebrațe',m:'abdomen',s:3,r:[30,45],sec:1,p:[[96,113,12,43,122,148,123],[96,110,13,43,122,148,123]],flat:1,t:['Coatele sub umeri, corpul drept.','Strânge abdomenul.','Respiră normal, nu lăsa șoldul să cadă.']},
+bulg:{n:'Fandări cu piciorul pe bancă',m:'coapse, fese',s:3,r:[8,12],side:1,b:[28,70],p:[[100,75,86,112,126,103,72,62,97],[92,98,76,112,126,101,96,62,97]],t:['Vârful piciorului din spate stă pe bancă.','Coboară drept în jos, greutatea pe piciorul din față.','La început fă-le fără gantere, până prinzi echilibrul.']},
+press:{n:'Împins deasupra capului, șezând',m:'umeri, triceps',s:3,r:[8,12],b:[65,120],p:[[92,94,90,122,126,103,53],[92,94,90,122,126,98,19]],al:20,t:['Ridică spătarul aproape vertical și sprijină-ți spatele.','Pornește de lângă umeri și împinge în sus.','Nu te lăsa pe spate.']},
+row2:{n:'Ramat aplecat cu două gantere',m:'spate',s:3,r:[8,12],p:[[84,78,25,100,126,115,96],[84,78,25,100,126,101,81]],t:['Apleacă-te din șold, cu spatele drept.','Trage coatele în spate, pe lângă corp.','Strânge omoplații o secundă sus.']},
+thrust:{n:'Ridicări de bazin cu spatele pe bancă',m:'fese',s:3,r:[10,15],one:1,b:[28,66],flip:1,p:[[96,114,146,130,126,94,105],[102,92,180,130,126,98,84]],flat:1,t:['Omoplații pe marginea băncii, sprijinită de perete.','Ține gantera pe șold, cu un prosop dedesubt.','Ridică bazinul și strânge fesele sus.']},
+tri:{n:'Extensii pentru triceps deasupra capului',m:'triceps',s:3,r:[10,15],one:1,b:[65,120],al:20,p:[[92,94,90,122,126,98,19],[92,94,90,122,126,75,47]],t:['Ține o ganteră cu ambele mâini.','Coboar-o în spatele capului, coatele spre față.','Întinde brațele fără să arcuiești spatele.']},
+bug:{n:'Gândacul',m:'abdomen',s:3,r:[8,12],side:1,bw:1,flat:1,p:[[104,122,180,131,95,68,89,131,95,68,89],[104,122,180,156,113,38,108,131,95,68,89]],t:['Culcat pe spate, brațele și genunchii sus.','Întinde un braț și piciorul opus, apoi schimbă.','Mijlocul spatelui rămâne lipit de podea.']},
+lunge:{n:'Fandări în spate',m:'coapse, fese',s:3,r:[8,12],side:1,p:[[100,73,89,100,126,102,70,100,126],[80,97,88,100,126,82,94,42,122]],t:['Fă un pas în spate și coboară genunchiul aproape de podea.','Împinge în piciorul din față ca să revii.','Trunchiul rămâne drept.']},
+push:{n:'Flotări',m:'piept, triceps',s:3,r:[6,20],bw:1,flat:1,p:[[93,100,15,43,121,128,124],[96,114,5,43,121,130,124]],t:['Corpul drept din cap până la călcâie.','Coboară cu pieptul aproape de podea.','Prea greu? Pune mâinile pe bancă, sprijinită de perete.']},
+pull:{n:'Pullover pe bancă',m:'spate, piept',s:3,r:[10,12],one:1,b:[55,130],p:[[118,94,180,142,126,84,62],[118,94,180,142,126,51,84]],t:['Ține bine o singură ganteră cu ambele mâini.','Du-o încet în spatele capului, coatele puțin îndoite.','Oprește-te când simți întinderea. Începe ușor.']},
+lat:{n:'Ridicări laterale',m:'umeri',s:3,r:[12,15],p:[[100,73,90,93,126,85,69,107,126,115,69],[100,73,90,93,126,57,41,107,126,143,41]],front:1,t:['Gantere ușoare, coatele puțin îndoite.','Ridică în lateral până la nivelul umerilor.','Fără avânt, coboară controlat.']},
+hammer:{n:'Flexii ciocan',m:'biceps, antebraț',s:3,r:[10,15],p:[[100,73,90,100,126,102,70],[100,73,90,100,126,113,45]],t:['Palmele se privesc una pe alta.','Coatele nu se mișcă din loc.','Coboară până jos.']},
+calf:{n:'Ridicări pe vârfuri',m:'gambe',s:3,r:[15,20],toe:1,p:[[100,73,90,100,126,102,70],[103,65,90,103,118,105,62]],t:['Ține ganterele pe lângă corp.','Ridică-te cât poți de sus și stai o secundă.','Coboară încet.']},
+legs:{n:'Ridicări de picioare pe bancă',m:'abdomen',s:3,r:[8,15],bw:1,flat:1,b:[52,125],p:[[110,94,180,162,100,100,98],[110,94,180,114,41,100,98]],t:['Culcat pe bancă, ține-te de margini.','Ridică picioarele, genunchii pot fi puțin îndoiți.','Coboară doar cât spatele rămâne lipit de bancă.']}
+};
+const W=[['bench','incp','push','tri','plank'],['row1','row2','pull','incc','hammer'],['goblet','heel','legcurl','calf','bug'],['press','lat','curl','tri','legs'],['wall','incp','row2','lat','goblet','plank']];
+const WN=['Piept și triceps','Spate și biceps','Picioare și abdomen','Umeri și brațe','Tot corpul'],wn=w=>WN[w]||'Antrenamentul '+w;
+// ---------- Mâncare: [nume, porție, kcal, proteine]
+const M=[['Mic dejun',[
+['Omletă cu telemea','3 ouă, 50 g telemea, 3 felii de pâine, o roșie',665,37],
+['Ovăz cu lapte și banană','80 g ovăz, 300 ml lapte, o banană, o lingură de unt de arahide',675,27],
+['Sandvișuri cu șuncă și cașcaval','4 felii de pâine, 80 g șuncă de pui, 40 g cașcaval, un iaurt mic',620,41],
+['Iaurt grecesc cu ovăz și măr','250 g iaurt, 60 g ovăz, un măr, o lingură de miere',595,30],
+['Ouă fierte cu brânză de vaci','2 ouă, 100 g brânză de vaci, 4 felii de pâine, puțin unt',630,36],
+['Clătite cu brânză de vaci','3 clătite, 100 g brânză de vaci, o lingură de gem',610,31],
+['Ochiuri cu mămăligă','3 ouă, 70 g mălai, 40 g telemea, puțin unt',650,31],
+['Musli cu lapte și banană','90 g musli, 300 ml lapte, o banană',595,20]]],
+['Prânz',[
+['Piept de pui cu orez','150 g pui crud, 90 g orez crud, salată cu o lingură de ulei, o felie de pâine',720,45],
+['Pui cu cartofi la cuptor','200 g pulpe dezosate fără piele, 400 g cartofi, salată de varză cu ulei',700,48],
+['Paste cu carne tocată','100 g paste crude, 130 g carne tocată, sos de roșii, 20 g cașcaval',745,43],
+['Fasole cu cârnați','90 g fasole uscată, 80 g cârnați, 2 felii de pâine',805,38],
+['Ciorbă cu carne','o farfurie mare cu 120 g carne, smântână, 3 felii de pâine, un măr',690,39],
+['Mămăligă cu brânză și ouă','90 g mălai, 80 g telemea, 2 ouă, 50 g smântână',785,36],
+['Tocană de porc cu cartofi','150 g pulpă de porc, 300 g cartofi, ceapă, morcov, o felie de pâine',690,40],
+['Orez cu ton și porumb','90 g orez crud, 2 conserve mici de ton, 100 g porumb',680,49],
+['Șnițel de pui cu piure','150 g piept de pui, pesmet, un ou, 300 g cartofi',715,50]]],
+['Gustare',[
+['Chefir, covrig și banană','330 ml chefir, un covrig de 80 g, o banană',515,19],
+['Sandviș cu ton','3 felii mari de pâine, o conservă mică de ton, puțină maioneză',460,30],
+['Banane și nuci','2 banane, un pumn mare de nuci (45 g)',500,9],
+['Brânză de vaci cu gem','200 g brânză de vaci, o lingură de gem, un măr',340,26],
+['Pâine cu unt de arahide și lapte','2 felii de pâine, 30 g unt de arahide, un pahar de lapte',480,21],
+['Iaurt cu musli și nuci','250 g iaurt, 50 g musli, câteva nuci',475,17],
+['Sandviș cu șuncă și un măr','3 felii de pâine, 60 g șuncă, 30 g cașcaval, un măr',500,27],
+['Orez cu lapte','60 g orez, 300 ml lapte, o lingură de miere, scorțișoară',420,14]]],
+['Cină',[
+['Cotlet de porc cu piure','150 g cotlet crud, 350 g cartofi, murături, o felie de pâine',735,44],
+['Pilaf cu pui','100 g orez crud, 150 g pulpe dezosate, morcov, ceapă',665,37],
+['Omletă cu cartofi la cuptor','3 ouă, 300 g cartofi, 50 g telemea, salată',700,35],
+['Păstrăv cu cartofi','180 g pește, 350 g cartofi, salată cu ulei',675,45],
+['Chifteluțe cu piure','150 g carne tocată, 350 g cartofi, puțin unt și lapte',700,37],
+['Sarmale cu mămăligă','5 sarmale medii, mămăligă, o lingură de smântână',825,31],
+['Shaorma de casă','o lipie, 150 g pui, 150 g cartofi, varză, sos de iaurt',665,43],
+['Ficăței de pui cu piure','180 g ficăței, 350 g cartofi, ceapă',645,38],
+['Burger de casă','o chiflă, 150 g carne tocată, 20 g cașcaval, 200 g cartofi la cuptor',725,44]]]];
+const PLAN=[[0,4,0,0],[1,3,1,4],[5,2,5,3],[4,0,6,8],[6,8,2,6],[2,1,7,5],[3,5,4,1]];
+const Z=['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'];
+// ingrediente pentru fiecare fel, în ordinea din M
+const ING=[['ou 3 telemea 50 paine 100 rosii 120','ovaz 80 lapte 300 banane 1 arahide 20','paine 120 sunca 80 cascaval 40 iaurt 150','iaurtg 250 ovaz 60 mere 1 miere 20','ou 2 vaci 100 paine 120 unt 10','ou 1 faina 60 lapte 150 ulei 10 vaci 100 gem 20','ou 3 malai 70 telemea 40 unt 10','musli 90 lapte 300 banane 1'],
+['piept 150 orez 90 salata 200 paine 35 ulei 15','pulpe 200 cartofi 400 varza 200 ulei 15','paste 100 tocata 130 sos 150 cascaval 20','fasole 90 carnati 80 paine 70 ceapa 60 ulei 10','carne 120 morcovi 100 ceapa 60 smantana 30 paine 100 mere 1','malai 90 telemea 80 ou 2 smantana 50','porc 150 cartofi 300 ceapa 80 morcovi 80 ulei 10 paine 35','orez 90 ton 2 porumb 100 ulei 10','piept 150 pesmet 30 ou 1 cartofi 300 ulei 15'],
+['chefir 330 covrigi 1 banane 1','paine 120 ton 1 maioneza 10','banane 2 nuci 45','vaci 200 gem 20 mere 1','paine 70 arahide 30 lapte 250','iaurt 250 musli 50 nuci 20','paine 100 sunca 60 cascaval 30 mere 1','orez 60 lapte 300 miere 20'],
+['cotlet 150 cartofi 350 muraturi 100 paine 35','orez 100 pulpe 150 morcovi 100 ceapa 60 ulei 10','ou 3 cartofi 300 telemea 50 salata 150 ulei 10','peste 180 cartofi 350 salata 200 ulei 15','tocata 150 cartofi 350 unt 10 lapte 50','sarmale 5 malai 60 smantana 30','lipie 1 pulpe 150 cartofi 150 varza 100 iaurt 60 ulei 5','ficat 180 cartofi 350 ceapa 60 ulei 15','chifla 1 tocata 150 cascaval 20 cartofi 200']];
+const NM={ou:'Ouă|b',lapte:'Lapte|l',chefir:'Chefir|l',iaurt:'Iaurt simplu',iaurtg:'Iaurt grecesc',telemea:'Telemea',vaci:'Brânză de vaci',cascaval:'Cașcaval',smantana:'Smântână',unt:'Unt',piept:'Piept de pui',pulpe:'Pulpe de pui dezosate',tocata:'Carne tocată',cotlet:'Cotlet de porc',porc:'Pulpă de porc',ficat:'Ficăței de pui',carne:'Carne pentru ciorbă',carnati:'Cârnați',sunca:'Șuncă de pui',peste:'Păstrăv',ton:'Ton, conservă mică|b',sarmale:'Sarmale|b',paine:'Pâine',covrigi:'Covrigi|b',lipie:'Lipii|b',chifla:'Chifle pentru burger|b',faina:'Făină',pesmet:'Pesmet',musli:'Musli',orez:'Orez',paste:'Paste',malai:'Mălai',ovaz:'Ovăz',fasole:'Fasole uscată',cartofi:'Cartofi',morcovi:'Morcovi',ceapa:'Ceapă',varza:'Varză',salata:'Legume de salată',rosii:'Roșii',sos:'Sos de roșii',porumb:'Porumb la conservă',muraturi:'Murături',banane:'Banane|b',mere:'Mere|b',nuci:'Nuci',arahide:'Unt de arahide',gem:'Gem',miere:'Miere',maioneza:'Maioneză',ulei:'Ulei'};
+const EGG='<path d="M14 40C10 22 30 10 44 16c14-4 28 10 22 24 4 14-10 26-24 21C28 68 12 56 14 40Z" fill="#fff"/><path d="M18 50c5 12 18 13 24 11 14 5 27-7 24-20-4 13-16 16-25 13-9 4-18 2-23-4Z" fill="#dcd6c8"/><circle cx="41" cy="38" r="12" fill="#f6b51e"/><path d="M34 34a9 9 0 0 1 8-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',BAN='<path d="M20 16c-4 28 16 48 46 44 4-1 4-6 0-7C46 50 33 38 29 15c-1-4-8-4-9 1Z" fill="#ffd21f"/><path d="M20 20c-2 26 18 44 46 40-22-1-38-14-46-40Z" fill="#dc9f00"/><path d="M20 17l1-8 6 0 2 7Z" fill="#5b3a12"/>';
+const el=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`,rc=(x,y,w,h,f,q=3,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${t}/>`,st=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const STEAM='<g class="steam">'+st('M28 28c-5-6 5-9 0-16M41 26c-5-6 5-9 0-16M54 28c-5-6 5-9 0-16','#fff')+'</g>';
+const bowl=(c,a,b,hot)=>(hot?STEAM:'')+`<path d="M10 38h60c0 18-12 30-30 30S10 56 10 38Z" fill="#fff"/><path d="M46 68c14-3 24-14 24-30h-9c0 14-5 24-15 30Z" fill="#cfd6dc"/>`+el(40,38,30,hot?7:11,c)+[[27,37],[36,40],[46,36],[55,39],[39,34]].map((p,i)=>el(p[0],p[1],3.6,2.8,i%2?a:b)).join('');
+const plate=x=>el(40,42,34,30,'#c9c9c9')+el(40,40,34,30,'#fff')+el(40,40,25,21,'#ebebeb')+x;
+const mash=el(28,45,14,10,'#f3cf62')+el(25,42,8,5,'#ffe28c'),pot=[[22,46],[30,52],[22,55],[33,44]].map(p=>rc(p[0]-5,p[1]-4,11,8,'#efb73a',3)).join(''),leaf=el(52,53,9,5,'#5fae3b')+el(45,55,6,4,'#83c653');
+const leg=(x=0)=>`<g transform="translate(${x} 0)">${st('M56 24l8-7','#fff',6)}<path d="M57 22c8 8 3 24-9 26-10 2-16-7-11-14 5-8 14-16 20-12Z" fill="#b5601f"/>${st('M44 36c2-4 5-6 8-7','#e59a4f',4)}</g>`;
+const sand=(a,b,c)=>`<path d="M12 30 40 14l28 16-28 14Z" fill="#f0c98a"/><path d="M12 30v5l28 14 28-14v-5L40 44Z" fill="#b9742f"/><path d="M11 38l29 14 29-14v5L40 57 11 43Z" fill="${a}"/><path d="M11 44l29 14 29-14v4L40 62 11 48Z" fill="${b}"/><path d="M12 50l28 14 28-14v6L40 70 12 56Z" fill="${c||'#d99a50'}"/>`;
+const cup=(c,t)=>`<path d="M20 22h40l-5 44a5 5 0 0 1-5 4H30a5 5 0 0 1-5-4Z" fill="#fff"/><path d="M22 34h36l-1 9c-8 6-14-4-20 1-5 4-10 3-14 0Z" fill="${c}"/>`+el(40,22,20,6,'#e8e8e8')+t;
+const nut=(x,y)=>el(x,y,6,5,'#8a5524')+st(`M${x} ${y-4}v8`,'#c58d55',1.6);
+const PIC=[[
+plate(`<path d="M18 40c0-14 44-14 44 0 0 10-10 14-22 14S18 50 18 40Z" fill="#f6b51e"/>${st('M22 41c10 6 26 6 36 0','#d08a00',3)}`+rc(30,31,6,6,'#fff',1)+rc(42,33,6,6,'#fff',1)+el(57,55,6,6,'#dc3b26')),
+bowl('#e8cf9f','#ffe477','#ffe477',1),sand('#f29aa5','#ffc52e'),cup('#e2a52c',el(33,17,8,7,'#d6302a')+el(47,17,8,7,'#d6302a')+st('M40 12l3-6','#3d7a24',3)),
+el(28,44,15,20,'#f3dcc0')+el(54,44,15,20,'#fff')+el(54,47,8,8,'#f6b51e')+el(24,36,4,7,'#fff'),
+plate([56,50,44,38].map((y,i)=>el(40,y,22,6,i%2?'#d98f35':'#f2bd63')).join('')+el(40,34,12,5,'#fff')+el(41,31,6,3,'#c4224a')),
+EGG,bowl('#c98d47','#ffe477','#7a4a20')],[
+plate(el(28,46,14,10,'#fff')+st('M20 45h3M27 42h3M29 49h3M35 45h2','#c9c2b0',2)+`<path d="M38 34c4-10 24-8 24 2 0 8-10 12-18 10-5-1-8-6-6-12Z" fill="#dd9a4a"/>${st('M45 31l-2 10M52 30l-2 12','#8d4d17',3)}`+leaf),
+plate(pot+leg()+leaf),plate(st('M20 40c6-14 14 12 20 0s14 12 20 0M20 48c6-12 14 10 20 0s14 10 20 0M24 33c6-8 12 8 17 0s10 6 15 0','#f4c64e',4)+el(40,38,13,8,'#c4301c')+el(37,36,3,2,'#7a1a0e')+el(44,40,3,2,'#7a1a0e')),
+bowl('#a8481f','#f0dcc0','#d8643a',1),bowl('#f0a53a','#d8501e','#6fb545',1),
+plate(`<path d="M17 50c0-20 32-20 32 0Z" fill="#ffcc2f"/>`+rc(48,30,9,8,'#fff',1)+rc(53,40,9,8,'#fff',1)+el(33,40,9,5,'#fff')),
+bowl('#8f3d1a','#f0b73a','#d8501e',1),bowl('#fff6e0','#ffd21f','#d98c74'),
+plate(mash+`<path d="M36 32c8-10 28-4 27 8-1 9-12 13-20 10-9-3-12-11-7-18Z" fill="#d98a2b"/><g>${[[44,34],[52,33],[56,41],[47,43]].map(p=>el(p[0],p[1],2,1.6,'#9c5a12')).join('')}</g>`)],[
+`<path d="M14 22h22l-3 44H17Z" fill="#fff"/>`+el(54,46,16,16,'none','stroke="#a85a1c" stroke-width="8"')+st('M44 34l2 1M58 31l2 1M67 45l1 2M54 61h2','#fff',3),
+sand('#79b843','#e3a58a'),BAN+nut(52,24)+nut(64,34),bowl('#fff','#c4224a','#e9e9e9'),
+`<path d="M10 24c0-10 36-10 36 0 0 5-3 6-3 9v28H13V33c0-3-3-4-3-9Z" fill="#b9742f"/><path d="M15 25c0-6 26-6 26 0 0 4-3 5-3 9v22H18V34c0-4-3-5-3-9Z" fill="#d99a50"/>`+st('M21 34c6-5 10 6 15 0M21 45c6-5 10 6 15 0','#8a5524',5)+`<path d="M51 30h20l-3 34H54Z" fill="#fff"/>`,
+cup('#c98d47',nut(32,17)+nut(47,16)),sand('#f29aa5','#79b843')+el(62,20,9,9,'#d6302a'),bowl('#fffaf0','#a8642a','#efe5cc',1)],[
+plate(mash+`<path d="M36 34c2-12 26-14 27 0 1 10-9 16-18 14-7-2-10-7-9-14Z" fill="#a4552a"/>`+el(56,36,4,5,'#fff')+el(47,55,8,4,'#6d9a2c')),
+bowl('#f3d27a','#d8501e','#b5601f',1),plate(pot+`<path d="M34 36c4-12 28-10 28 0 0 8-28 12-28 0Z" fill="#f6b51e"/>`+leaf),
+plate(`<path d="M23 42c6-14 24-15 32-3l8-7c-2 6-2 10 0 16l-8-6c-8 11-26 12-32 0Z" fill="#f2784b"/><path d="M23 42c8 5 22 6 32-2-8 13-26 14-32 2Z" fill="#c9522a"/>`+el(31,39,2,2,'#171717')),
+plate(mash+[[46,32],[58,38],[47,46]].map(p=>el(p[0],p[1]+2,8,7,'#5e2c12')+el(p[0],p[1],8,7,'#8f4a20')).join('')),
+plate([[28,34],[45,31],[31,46],[50,43]].map(p=>rc(p[0]-9,p[1]-5,19,11,'#6e8b2b',5)+st(`M${p[0]-5} ${p[1]-1}h9`,'#a9c552',2)).join('')+el(42,53,8,4,'#fff')),
+`<g transform="rotate(28 40 40)">${rc(27,24,26,46,'#efcf9b',10)}${el(40,24,13,7,'#7dbb46')}${el(35,21,6,5,'#b5601f')}${el(45,20,6,5,'#dc3b26')}${rc(27,46,26,24,'#fff',10)}${st('M31 34h6M43 39h5','#b9742f',3)}</g>`,
+plate(mash+[[46,33],[57,41],[45,45]].map(p=>`<path d="M${p[0]-8} ${p[1]}c0-9 17-8 16 1-1 8-15 7-16-1Z" fill="#6b2a22"/>`).join('')+st('M42 39c4-4 8 4 12 0','#fff',2.5)),
+`<path d="M14 36c0-26 52-26 52 0Z" fill="#dc8f35"/>`+rc(12,38,56,6,'#6db33f')+rc(13,44,54,5,'#ffc52e',2)+rc(13,49,54,9,'#6b3216',4)+`<path d="M14 60h52c0 8-4 10-9 10H23c-5 0-9-2-9-10Z" fill="#dc8f35"/>`+[[30,25],[41,21],[51,27]].map(p=>el(p[0],p[1],2.4,1.6,'#fff')).join('')]];
+const SHK='<path d="M22 26h36l-5 42a5 5 0 0 1-5 4H32a5 5 0 0 1-5-4Z" fill="#fff"/><path d="M25 44h30l-3 24a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4Z" fill="#c98a56"/><rect x="18" y="15" width="44" height="12" rx="4" fill="#0b0f0c"/><rect x="42" y="7" width="12" height="9" rx="3" fill="#0b0f0c"/>',CRE='<rect x="18" y="24" width="44" height="46" rx="6" fill="#fff"/><rect x="15" y="12" width="50" height="14" rx="4" fill="#0b0f0c"/><rect x="18" y="38" width="44" height="18" fill="#12a04b"/><path d="M27 47h26" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+const TL=['#0c5c2c','#26332b','#0a7a38','#1f4a30','#33423a','#0f6b45','#17402a','#2d5a3d'];
+const pic=(i,q)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="${TL[(q*3+i*2)%8]}"/>${PIC[i][q]||PIC[i][0]}</svg>`;
+// ---------- Date
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0};
+const ro=n=>String(Math.round(n*10)/10).replace('.',',');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sala-'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('sala-'+k,JSON.stringify(v))}catch{}};
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=ms=>new Date(ms).toLocaleDateString('ro-RO',{weekday:'short',day:'numeric',month:'short'});
+const mon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};const dt=i=>{const d=mon();d.setDate(d.getDate()+i);return d};const now=()=>(new Date().getDay()+6)%7;
+let sel=now(),dir=0;
+let items=load('items',{}),pend=load('pend',{}),draft=load('draft',null),tab='azi',db=null,uid='',busy=false;
+const put=(id,v)=>{items[id]=v;pend[id]=Date.now()+Math.random();save('items',items);save('pend',pend);sync()};
+const all=t=>Object.entries(items).filter(([,v])=>v&&v.t===t&&!v.del).map(([id,v])=>({id,...v})).sort((a,b)=>b.at-a.at);
+async function sync(){
+  if(!db||busy)return;busy=true;
+  try{for(let id;id=Object.keys(pend)[0];){const v=pend[id];await db.doc('data/users/'+uid+'/'+id).set(enc(items[id]));if(pend[id]===v)delete pend[id];save('pend',pend)}}catch{setTimeout(sync,20000)}
+  busy=false;
+}
+const enc=v=>v.ex?{...v,ex:JSON.stringify(v.ex)}:v,dec=v=>{if(typeof v.ex==="string")try{v.ex=JSON.parse(v.ex)}catch{v.ex={}}return v};
+const last=x=>{for(const s of all('s')){const v=s.ex?.[x];if(Array.isArray(v)&&v.length)return v}return null};
+const wdone=i=>all('s').some(s=>+s.w===i&&day(new Date(s.at))>=day(mon()));
+const doneToday=()=>all('s').some(s=>day(new Date(s.at))===day());
+const next=()=>{const n=now();return n>4?0:doneToday()&&wdone(n)?(n+1)%5:n};
+const kg=()=>num(all('k')[0]?.kg)||69;
+const sets=x=>{const e=E[x],l=last(x);return Array.from({length:e.s},(_,i)=>{const p=l&&(l[i]||l[l.length-1]);return[p?ro(num(p[0])):'',p?ro(num(p[1])):String(e.r[0]),0]})};
+function fresh(w){
+  const d={w,i:0,ex:{},d:day()};
+  for(const x of W[w])d.ex[x]=sets(x);
+  draft=d;save('draft',d);
+}
+const started=()=>draft&&Object.values(draft.ex).some(a=>a.some(s=>s[2]));
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>';
+// ---------- Omulețul
+const ik=(a,b,l,s)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.01,ux=dx/d,uy=dy/d;d=Math.min(d,2*l-.1);const h=Math.sqrt(l*l-d*d/4);return[[a[0]+ux*d/2-uy*h*s,a[1]+uy*d/2+ux*h*s],[a[0]+ux*d,a[1]+uy*d]]};
+const pl=(p,w,c)=>`<polyline points="${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+// Personajul: culori și cap (profil și din față)
+const SK='#cf9570',SD='#9c6a4c',HA='#5b3e2f',HL='#80593f',BR='#3a261d',RED='#d3132b',RD='#8f0d1e',TK='#1fb457',INK='#0b0f0c';
+const curls=(a,c)=>a.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${c}"/>`).join('');
+const HEAD='<path d="M-7-3C-8-10 6-12 8-5L8.4-1 10.8 2.4 8.6 3.6 9 6 8 9.6C5 12 0 11-3 7-6 5-7 1-7-3Z" fill="'+SK+'"/><path d="M-7.6-4H-1.5L-2 1-5.6 5.6C-8 2-8.2-1-7.6-4Z" fill="'+BR+'" opacity=".6"/><ellipse cx="-.8" cy="1.8" rx="1.8" ry="2.6" fill="'+SD+'"/><path d="M9.2 6.9 8.2 11.4C6 12.8 3.6 12 3 10.2 5.6 10.2 7.6 9 9.2 6.9Z" fill="'+BR+'"/><path d="M6.6 5.6 8.8 5.4" stroke="#8a4a3a" stroke-width="1"/><path d="M3.4-2.2 7.8-2.6" stroke="'+BR+'" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy=".3" r="1.15" fill="'+INK+'"/>'
+ +curls([[-6.5,-6.5,3.8],[-3.5,-10,4.4],[1.5,-11.6,4.6],[6.4,-10.4,4.2],[9,-6.8,3.2],[0,-7,4.6],[5,-6.8,3.6]],HA)+curls([[-4,-11,1.5],[1,-13,1.6],[6.5,-11.5,1.5],[3,-8.5,1.4],[8.8,-7.4,1.1],[-1.5,-8,1.2]],HL);
+const FACE='<ellipse cx="-8.6" cy="1" rx="1.7" ry="2.7" fill="'+SD+'"/><ellipse cx="8.6" cy="1" rx="1.7" ry="2.7" fill="'+SD+'"/><path d="M-8.4-5C-8.6 3-6 11.6 0 11.8 6 11.6 8.6 3 8.4-5Z" fill="'+SK+'"/><path d="M-8.6-5H-7L-7.4 0-8.5 0ZM8.6-5H7L7.4 0 8.5 0Z" fill="'+BR+'" opacity=".7"/><path d="M-3 8.4C-1.4 7.8 1.4 7.8 3 8.4 3 11 1.6 12.6 0 12.6S-3 11-3 8.4Z" fill="'+BR+'"/><path d="M-2.2 6.5C-1 7.1 1 7.1 2.2 6.5" stroke="#8a4a3a" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M0 0 .9 3.6-.6 3.8" stroke="'+SD+'" stroke-width=".9" fill="none"/><path d="M-6-2.2-2.2-1.8M6-2.2 2.2-1.8" stroke="'+BR+'" stroke-width="1.5" stroke-linecap="round"/><circle cx="-4" cy=".5" r="1.15" fill="'+INK+'"/><circle cx="4" cy=".5" r="1.15" fill="'+INK+'"/>'
+ +curls([[-7,-7,3.6],[-4,-10.6,4.4],[1,-12,4.6],[6,-10,4.2],[8,-6.4,3],[0,-7.4,4.4],[4.6,-6,3.4],[-3.6,-6.4,3]],HA)+curls([[-4.6,-11.6,1.5],[.6,-13.4,1.6],[6,-11,1.5],[2.6,-8.4,1.4],[7.6,-7,1.1],[-2,-8.4,1.2]],HL);
+function body(e,k){
+  const q=e.p[0].map((v,i)=>v+(e.p[1][i]-v)*k),r=q[2]*Math.PI/180,c=Math.cos(r),s=-Math.sin(r),hip=[q[0],q[1]],sh=[q[0]+36*c,q[1]+36*s],hd=[q[0]+52.5*c,q[1]+52.5*s],F=e.front,mir=e.kn?-1:1;
+  const leg=(x,y,sg,ox=0)=>{const h=[hip[0]+ox,hip[1]],[n,f]=ik(h,[x,y],27,sg);let t;
+    if(e.toe)t=[111,127];else if(F)t=[f[0]+(ox<0?-3:3),f[1]+2];else if(y>123)t=[f[0]+9,f[1]+1.5];
+    else{const dx=(f[0]-n[0])/27,dy=(f[1]-n[1])/27;t=y===97?[f[0]+dx*7,f[1]+dy*7]:[f[0]+dy*8*mir,f[1]-dx*8*mir]}return[h,n,f,t]};
+  const dl=(L,far)=>{const[h,n,f,t]=L,a=far?SD:SK;return pl([h,n],10.5,a)+pl([n,f],8,a)+pl([mix(n,f,.12),mix(n,f,.5)],9.6,a)+pl([f,t],7,far?'#aab5ad':'#f4f8f5')+pl([h,mix(h,n,.74)],14.5,far?RD:RED)};
+  const arm=(x,y,sg,ox=0)=>{const a=[sh[0]+ox,sh[1]+(F?2:0)];return[a,...ik(a,[x,y],e.al||17,sg)]};
+  const da=(A,far)=>{const a=far?SD:SK;return pl(A,far?8:10.5,far?a:INK)+pl([A[0],A[1]],8.2,a)+pl([A[1],A[2]],6.8,a)+(far?'':pl([mix(A[1],A[2],.7),mix(A[1],A[2],.76)],7.4,RED))+`<circle cx="${A[2][0]}" cy="${A[2][1]}" r="4" fill="${a}"/>`};
+  const db=p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#171717" stroke="#fff" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#fff"/>`;
+  const has=!e.bw&&!e.sec,L=leg(q[3],q[4],F||e.kn?1:-1,F?-4:0),a=arm(q[5],q[6],e.flip?-1:1,F?-10:0),rot=90-q[2],hr=q[2]<45?rot-32:rot;let o='';
+  if(q.length>7)o+=dl(leg(q[7],q[8],-1,F?4:0),!F);
+  const b=q.length>9?arm(q[9],q[10],F?-1:1,F?10:0):0;if(b&&!F)o+=da(b,1);
+  o+=dl(L)+pl([mix(hip,sh,.95),mix(sh,hd,.6)],7,SD);
+  o+=`<g transform="translate(${hip}) rotate(${rot}) scale(${mir} 1)">`+(F
+    ?`<path d="M-7 2-8-14C-11-24-14-30-11-36-6-39.5 6-39.5 11-36 14-30 11-24 8-14L7 2Z" fill="${SK}"/><path d="M-7 2-8-14C-10.5-22-11.5-27-10-30L-8.5-38-5-38.5C-4-31 4-31 5-38.5L8.5-38 10-30C11.5-27 10.5-22 8-14L7 2Z" fill="${TK}"/><path d="M-4-39C-3-35 3-35 4-39M0-36v3" stroke="${INK}" stroke-width="1.1" fill="none"/><path d="M-8-3H8V5H-8Z" fill="${RED}"/>`
+    :`<path d="M-6 2C-8-12-9.5-26-6.5-35-4-40 3-40 5.5-36 9.5-30 8-20 6.5-12L6 2Z" fill="${SK}"/><path d="M-6 2C-8-12-9.5-25-7.4-33L-4-38.6 0-39C.6-33 4-30 8-28.5 8-20 7-12 6 2Z" fill="${TK}"/><path d="M-1-40C2-38 5-36 6.4-32.6M6.4-34v3.4M5.2-32.8H7.6" stroke="${INK}" stroke-width="1.1" fill="none"/><path d="M-7-3H6.8V4H-7Z" fill="${RED}"/>`)+'</g>';
+  o+=`<g transform="translate(${hd}) rotate(${hr}) scale(${mir} 1)">${F?FACE:HEAD}</g>`+da(a)+(F?da(b):'');
+  return o+(has?db(e.fd?L[2]:a[2])+(F?db(b[2]):''):'');
+}
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches,clock=0,prev=0;
+function incl(e){const a=e.p[0][2]*Math.PI/180,c=Math.cos(a),n=Math.sin(a),x=104-9*n,y=94-9*c,X=x+46*c,Y=y-46*n;
+  return `<path d="M${(x+X)/2} ${(y+Y)/2}V129M120 104V129" stroke="var(--bn)" stroke-width="5"/><path d="M126 104H${x+4}L${X} ${Y}" fill="none" stroke="var(--bn)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`}
+function scene(e,k){
+  const b=e.b;
+  return `<rect x="-200" y="129.5" width="600" height="3" fill="var(--on)" opacity=".5"/>`+(e.inc?incl(e):'')+(e.wall?'<rect x="68" y="12" width="6" height="118" fill="var(--bn)"/>':'')+(e.block?'<rect x="92" y="124" width="13" height="6" fill="var(--bn)"/>':'')+(b?`<path d="M${b[0]+7} 104V129M${b[1]-7} 104V129" stroke="var(--bn)" stroke-width="5"/><rect x="${b[0]}" y="100" width="${b[1]-b[0]}" height="7" rx="3" fill="var(--bn)"/>`:'')+(!play&&!clock?`<g opacity=".35">${body(e,1)}</g>`+body(e,0):body(e,k));
+}
+function anim(t){
+  const g=$('#fig');if(play)clock+=Math.min(100,t-prev);prev=t;
+  if(g&&draft&&!document.hidden){const p=(clock/1000%3.4)/3.4,k=p<.42?p/.42:p<.52?1:p<.9?1-(p-.52)/.38:0;const e=E[W[draft.w][draft.i]],c=clock%(e.sec?e.r[1]*1000:e.r[1]*3400),nr=e.sec?Math.floor(c/1000)+1:Math.floor(c/3400)+1;if(play||!g.innerHTML)g.innerHTML=`<text x="196" y="104" text-anchor="end">${nr}</text>`+scene(E[W[draft.w][draft.i]],k*k*(3-2*k))}
+  requestAnimationFrame(anim);
+}
+// ---------- Filmările tale (se arată neschimbate, doar micșorate și fără sunet)
+const XS=[...new Set(W.flat())];let vs='',vid=null;const bad={};
+const clip=x=>{const v=items['v-'+x];return v&&!v.del&&/^[\w-]{8,64}$/.test(v.id)&&!bad[v.id]?v.id:''};
+function showClip(){
+  const h=$('#clip');if(!h){vid?.pause();return}
+  const id=clip(W[draft.w][draft.i]);
+  if(vid?.dataset.id!==id){vid?.pause();vid=document.createElement('video');vid.dataset.id=id;vid.muted=vid.loop=vid.playsInline=true;vid.setAttribute('playsinline','');vid.setAttribute('aria-label','Filmarea ta la acest exercițiu');vid.onerror=()=>{bad[id]=1;draw()};const el=vid;getClip(id).then(b=>{el.src=URL.createObjectURL(b);if(play)el.play().catch(()=>{el.controls=true})}).catch(()=>{bad[id]=1;draw()})}
+  h.append(vid);if(play&&vid.src)vid.play().catch(()=>{vid.controls=true});else if(!play)vid.controls=true;
+}
+// filmările stau în telefon, în IndexedDB
+const idb=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('sala',1);o.onupgradeneeded=()=>o.result.createObjectStore('clips');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('clips',mode),q=f(t.objectStore('clips'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
+const getClip=id=>idb('readonly',s=>s.get(id)).then(v=>{if(!v)throw Error('lipsă');return new Blob([v.b],{type:v.t})});
+const assets={async upload(b,{type}){const id='clip'+Date.now()+Math.random().toString(36).slice(2,8),v={b:await b.arrayBuffer(),t:type};await idb('readwrite',s=>s.put(v,id));return{id}},delete:id=>idb('readwrite',s=>s.delete(id))};
+const status=t=>{vs=t;const e=$('#vs');if(e)e.textContent=t};
+async function shrink(file){
+  const v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=u;
+  v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01';document.body.append(v);
+  try{
+    await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(Error('citire'));setTimeout(()=>no(Error('citire')),20000)});
+    const k=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k/2)*2;c.height=Math.round(v.videoHeight*k/2)*2;
+    const g=c.getContext('2d'),type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));g.drawImage(v,0,0,c.width,c.height);
+    const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:2500000}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+    const fin=new Promise((ok,no)=>{rec.onstop=ok;rec.onerror=no}),len=Math.min(isFinite(v.duration)?v.duration:12,12);
+    rec.start(500);await v.play();const t0=performance.now();
+    await new Promise(ok=>{const f=()=>{g.drawImage(v,0,0,c.width,c.height);status('Pregătesc filmarea: '+Math.min(100,Math.round(v.currentTime/len*100))+'%');if(v.ended||v.currentTime>=len||performance.now()-t0>40000)ok();else requestAnimationFrame(f)};f()});
+    rec.stop();await fin;return new Blob(parts,{type});
+  }finally{v.remove();URL.revokeObjectURL(u)}
+}
+async function addClip(file,x){
+  if(!assets)return say('Filmările merg doar când ești conectat la contul tău. Mai încearcă peste câteva secunde.');
+  let b;status('Pregătesc filmarea...');
+  try{try{b=await shrink(file)}catch(e){if(!['video/mp4','video/webm'].includes(file.type)||file.size>32e6)throw e;b=file}
+    if(!b.size)throw Error('gol');status('Salvez filmarea...');const a=await assets.upload(b,{type:b.type}),old=items['v-'+x];put('v-'+x,{t:'v',at:Date.now(),id:a.id});
+    if(old&&!old.del)assets.delete(old.id).catch(()=>{});say('Gata, acum ești tu în aplicație.');
+  }catch(e){say(e?.code==='quota_or_state'?'Nu mai e loc. Scoate o filmare veche.':'N-am putut folosi filmarea. Încearcă una mai scurtă.')}
+  vs='';draw();
+}
+// ---------- Ecrane
+const V={azi(){
+  if(!draft||!W[draft.w]||(!started()&&draft.d!==day()))fresh(next());
+  for(const y of W[draft.w])draft.ex[y]??=sets(y);
+  const l=W[draft.w],x=l[draft.i]||l[0],e=E[x],L=last(x),lim=e.r[1],up=L&&L.length>=e.s&&L.every(s=>num(s[1])>=lim),azi=doneToday(),n0=now();
+  const u=e.sec?'sec':'rep',done=draft.ex[x].every(s=>s[2]);
+  return `<header><div class="in"><span class="sub">${Z[draft.w]}: ${WN[draft.w].toLowerCase()}</span><div class="days">${Z.map((z,i)=>`<button data-a="wk" data-i="${i}" class="${i>4?'rest':wdone(i)?'done':''}" aria-pressed="${i===+draft.w}" aria-label="${z}, ${WN[i]||'pauză'}${wdone(i)?', făcut':''}">${z.slice(0,2)}<b>${i>4?'–':dt(i).getDate()}</b></button>`).join('')}</div><h1>${esc(e.n)}</h1><p>${e.s} serii × ${e.r.join('-')} ${e.sec?'secunde':'repetări'}${e.side?' pe fiecare parte':''}. Lucrează: ${e.m}.</p>
+${clip(x)?'<div id="clip"></div>':`<svg id="fig" viewBox="0 -7 200 141" role="img" aria-label="Animație: ${esc(e.n)}"></svg>`}
+<div class="dots">${l.map((y,i)=>{const n=l.length,h=Math.floor(n/2),o=i<h?h-1-i:i-h,a=draft.ex[y];return(i===h?'<u></u>':'')+`<button data-a="go" data-i="${i}" aria-current="${i===draft.i}" style="--h:${70-o*9}px;--k:${a.filter(s=>s[2]).length/a.length}" aria-label="${esc(E[y].n)}"><i></i></button>`}).join('')}</div></div></header>
+<div class="in">${n0<5&&+draft.w===n0&&!azi?`<p><b>Azi la ${hm(sched(n0).tr)}.</b> Shake și creatină la ${hm(sched(n0).su)}. <button class="pl" style="display:inline;margin:0;padding:0 4px" data-tab="food">Schimbă ora</button></p>`:''}${started()?'':n0>4?'<p><b>Azi e pauză.</b> Mușchii cresc când te odihnești. Luni începi cu pieptul și tricepsul.</p>':azi?'<p><b>Ai terminat antrenamentul de azi.</b> Aici vezi ce urmează.</p>':''}
+<p class="mut" style="margin-top:14px">${L?'Data trecută: '+L.map(s=>(e.bw||e.sec?'':ro(num(s[0]))+' kg × ')+ro(num(s[1]))).join(', ')+(e.sec?' secunde':''):e.bw||e.sec?'Prima dată: oprește-te cu puțin înainte să strici forma.':'Prima dată: alege o greutate cu care ai mai putea face 2 repetări la final.'}</p>
+${up?`<p><b>${e.bw||e.sec?'Ai atins maximul. Fă mișcarea mai lent sau adaugă puțin.':'Ai atins maximul la toate seriile. Pune azi 1-2 kg în plus pe ganteră și pornește iar de la '+e.r[0]+' repetări.'}</b></p>`:''}
+${draft.ex[x].map((s,i,a)=>`<div class="set ${a.findIndex(z=>!z[2])===i?'now':''}"><b class="big" style="font-size:26px">${i+1}</b>${e.bw||e.sec?`<span class="mut">greutatea corpului</span>`:`<label><input id="kg${i}" data-s="${i}" data-f="0" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(s[0])}" aria-label="Kilograme, seria ${i+1}">kg</label>`}<label><input id="rp${i}" data-s="${i}" data-f="1" inputmode="numeric" autocomplete="off" value="${esc(s[1])}" aria-label="${u}, seria ${i+1}">${u}</label><button class="tick" data-a="tick" data-i="${i}" aria-pressed="${!!s[2]}" aria-label="Seria ${i+1} făcută">${tick}</button></div>`).join('')}
+${e.bw||e.sec?'':`<small>${e.one?'Kilogramele ganterei.':'Kilogramele unei singure gantere.'}</small>`}
+<div class="act">${draft.i?'<button class="sec" data-a="prev">Înapoi</button>':''}${draft.i<l.length-1?`<button class="${done?'main':'sec'}" data-a="next">Următorul</button>`:''}${started()&&(draft.i===l.length-1)?'<button class="main" data-a="finish">Termină și salvează</button>':''}</div>
+<h3>Tu la exercițiul ăsta</h3><p class="mut">${clip(x)?'Asta e filmarea ta. Compar-o cu pașii de mai jos.':'Filmează-te din lateral, cu telefonul sprijinit, 2-3 repetări. Filmarea ia locul personajului.'} Ai filmat ${XS.filter(clip).length} din ${XS.length} exerciții.</p>
+<label class="up" for="vf"><span id="vs">${vs||(clip(x)?'Pune altă filmare':'Pune filmarea ta')}</span><input type="file" id="vf" accept="video/*" ${vs?'disabled':''}></label>${clip(x)?'<button class="pl" data-a="noclip">Scoate filmarea</button>':''}
+<h3 style="margin-top:22px">Cum se face</h3><ul>${e.t.map(t=>`<li>${t}</li>`).join('')}</ul><button class="pl" data-a="play">${play?'Oprește animația':'Pornește animația'}</button>
+<h2>${Z[draft.w]}, pe scurt</h2>
+${l.map((y,i)=>`<div class="li"><span>${E[y].n}</span><button class="sec" data-a="go" data-i="${i}">${draft.ex[y].filter(s=>s[2]).length}/${E[y].s}</button></div>`).join('')}
+${started()&&draft.i<l.length-1?'<div class="act"><button class="sec" data-a="finish">Oprește aici și salvează</button></div>':''}
+<h2>Programul săptămânii</h2>${W.map((l,i)=>`<button class="wk" data-a="wk" data-i="${i}" data-top="1" aria-pressed="${i===+draft.w}"><b>${Z[i]}: ${WN[i].toLowerCase()}</b>${l.map(x=>`<span>${E[x].n}</span>`).join('')}</button>`).join('')}<div class="wk"><b>Sâmbătă și duminică: pauză</b><span>O plimbare e destul.</span></div>
+<h2>Regulile simple</h2><ul><li>Încălzire 5 minute: mers pe loc, rotiri de brațe, 10 genuflexiuni fără greutate și o serie ușoară.</li><li>Lasă mereu 1-2 repetări în rezervă. Cu 5 zile pe săptămână nu trebuie să tragi până nu mai poți.</li><li>Primele două săptămâni fă doar 2 serii la fiecare exercițiu, până te obișnuiești.</li><li>Când faci maximul de repetări la toate seriile, crești greutatea.</li><li>Dacă ratezi o zi, continuă cu ziua următoare. Dacă ești rupt de oboseală, ia pauză.</li><li>Dacă te doare o articulație sau ai o durere ascuțită, oprește exercițiul.</li></ul></div>`},
+food(){
+  const f=fd(sel),k=kg(),T=Math.round(k*41/50)*50,P=Math.round(k*2/5)*5,cur=dish(f);
+  const sum=(j,a)=>cur.reduce((s,c,i)=>s+(!a||f.ate[i]?c[j]:0),0),sh=f.ate[4]?1:0,ek=sum(2,1)+270*sh,ep=sum(3,1)+34*sh;
+  const need={lapte:2100};Z.forEach((_,d)=>fd(d).pick.forEach((q,i)=>{const w=(ING[i][q]||ING[i][0]).split(' ');for(let j=0;j<w.length;j+=2)need[w[j]]=(need[w[j]]||0)+ +w[j+1]}));
+  const amt=(n,u)=>u==='b'?n+' buc.':n>=1000?ro(Math.ceil(n/100)/10)+(u==='l'?' l':' kg'):Math.ceil(n/10)*10+(u==='l'?' ml':' g'),B=bought();
+  return `<header><div class="in"><h1>${Z[sel]}${sel===now()?', azi':''}</h1><div class="days">${Z.map((z,i)=>`<button data-a="day" data-i="${i}" aria-pressed="${i===sel}" aria-label="${z}">${z.slice(0,2)}<b>${dt(i).getDate()}</b></button>`).join('')}</div>
+<p>Apasă pe o zi ca să-i vezi meniul.</p>
+<div class="tot"><div><span class="big" data-n="${ek}">${ek}</span><br>din circa ${T} kcal</div><div><span class="big" data-n="${ep}">${ep}</span><br>din circa ${P} g proteine</div></div><div class="bar"><i style="width:${Math.min(100,ek/T*100)}%"></i></div></div></header>
+<div class="in">${sel>4?'':`<label class="hr" for="ora">La ce oră te antrenezi?<select id="ora">${Array.from({length:30},(_,i)=>360+i*30).map(t=>`<option value="${t}" ${t===hour()?'selected':''}>${hm(t)}</option>`).join('')}</select></label><p class="mut">Orele de mai jos se schimbă singure. Alege o oră pe care o poți ține de luni până vineri.</p>`}
+${(()=>{const S=sched(sel),n=new Date(),nm=n.getHours()*60+n.getMinutes(),box=(ic,l,h,p,sm,i,ex='',why='')=>`<div class="meal ${f.ate[i]?'ok':''}">${ic}<div><span class="mut">${l}</span><h3>${h}</h3><p>${p}</p>${why?`<p class="why">${why}</p>`:''}<small>${sm}</small></div>${i===null?'':`<button class="tick" data-a="ate" data-i="${i}" aria-pressed="${!!f.ate[i]}" aria-label="Gata: ${h}">${tick}</button>`}${ex}</div>`;
+  const svg=(c,x)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="${c}"/>${x}</svg>`;
+  const L=M.map((m,i)=>({t:S.m[i],ok:f.ate[i],h:box(pic(i,f.pick[i]),m[0],cur[i][0],cur[i][1],`circa ${cur[i][2]} kcal, ${cur[i][3]} g proteine`,i,`<button class="sec" data-a="swap" data-i="${i}">Schimbă</button>`,S.tr&&S.m[i]===S.tr-90?'Cu o oră și jumătate înainte de antrenament, ca să ai energie.':S.tr&&S.m[i]===S.tr-120?'Cu două ore înainte de antrenament.':'')}));
+  if(S.tr)L.push({t:S.tr,ok:sel===now()&&doneToday(),h:box(svg('#2be56b',st('M14 30v20M24 22v36M24 40h32M56 22v36M66 30v20','#041008',7)),'Antrenament',WN[sel],'circa 50-60 de minute, cu încălzire',S.tr<600?'Ți-e foame înainte? Mănâncă o banană.':'Bea apă între serii.',null,'<button class="sec" data-a="gym">Începe</button>')});
+  L.push({t:S.su,ok:f.ate[4]&&f.ate[5],h:box(svg('#0a7a38',SHK),S.tr?'Imediat după antrenament':'La gustare','Shake cu proteină','o măsură de praf (30 g) în 300 ml lapte','circa 270 kcal, 34 g proteine',4)+box(svg('#26332b',CRE),S.tr?'Odată cu shake-ul':'Și în zilele de pauză','Creatină','3-5 g, cam o linguriță. O poți pune direct în shake.','Bea și un pahar mare de apă.',5)});
+  L.sort((a,b)=>a.t-b.t);const nx=sel===now()?L.find(x=>!x.ok&&x.t>=nm-45):0;
+  return L.map(x=>`<div class="${x===nx?'nx':''}"><div class="time"><b>${hm(x.t)}</b>${x===nx?'<span>Urmează</span>':''}</div>${x.h}</div>`).join('')})()}
+<p class="mut">Tot ce ai ${Z[sel].toLowerCase()}, cu tot cu shake: circa ${sum(2)+270} kcal și ${sum(3)+34} g proteine.</p>
+<h2>Toată săptămâna</h2>${Z.map((z,i)=>{const g=fd(i),c=dish(g);return`<button class="wk" data-a="day" data-i="${i}" data-top="1" aria-pressed="${i===sel}"><b>${z}</b> <small>circa ${c.reduce((s,x)=>s+x[2],0)} kcal</small>${c.map((x,j)=>`<span class="mi">${pic(j,g.pick[j])}${x[0]}</span>`).join('')}</button>`}).join('')}
+<h2>Lista de cumpărături</h2><p class="mut">Pentru toată săptămâna, o persoană, cu laptele pentru shake inclus. Se schimbă singură când schimbi o masă.</p><div class="buy">${Object.keys(NM).filter(x=>need[x]).map(x=>{const[n,u]=NM[x].split('|');return`<button data-a="buy" data-i="${x}" aria-pressed="${!!B[x]}"><i>${tick}</i><span>${n}</span><b>${amt(need[x],u)}</b></button>`}).join('')}</div>
+<h2>Despre ore</h2><ul><li>Cel mai bine te antrenezi la o oră pe care o poți ține mereu. Între 17:00 și 19:00 merge bine pentru mulți, dar și dimineața e în regulă.</li><li>Nu te antrena imediat după o masă mare. Lasă 1,5-2 ore.</li><li>Shake-ul e cel mai comod după antrenament. Dacă îl bei cu o oră mai târziu, nu pierzi nimic.</li><li>La creatină contează s-o iei în fiecare zi, nu ora exactă. Dacă ai uitat, ia-o când îți amintești, dar nu dubla doza.</li></ul>
+<h2>Cum reglezi porțiile</h2><ul><li>Ținta e calculată la ${ro(k)} kg, ca să pui încet masă musculară, cu 5 antrenamente pe săptămână. E o estimare, corpul tău decide.</li><li>Cântărește-te dimineața, de 2-3 ori pe săptămână. Bine e să crești cam 0,2-0,3 kg pe săptămână.</li><li>Nu crești două săptămâni la rând? Mai pune o felie de pâine și un pahar de lapte pe zi.</li><li>Crești prea repede? Scoate gustarea.</li><li>Creatina ține apă în mușchi, așa că în primele săptămâni poți urca 0,5-1,5 kg. E normal, nu e grăsime.</li><li>Shake-ul nu e obligatoriu. Uită-te pe cutie, măsura și caloriile diferă puțin între mărci.</li><li>Gătește carnea și orezul pentru două zile odată și ține-le la frigider.</li></ul>
+<p class="mut">Ai o alergie, probleme cu rinichii, altă boală sau iei medicamente? Vorbește cu medicul înainte de creatină și de antrenament.</p></div>`},
+prog(){
+  const s=all('s'),k=all('k'),wk=[0,1,2,3,4].filter(wdone).length;
+  const best=Object.keys(E).map(x=>{const h=s.filter(y=>y.ex?.[x]?.length).map(y=>Math.max(...y.ex[x].map(z=>num(z[E[x].bw||E[x].sec?1:0]))));return h.length>1?[x,h[h.length-1],h[0]]:0}).filter(Boolean);
+  return `<header><div class="in"><div class="row"><h1>Progresul tău</h1><svg viewBox="-13 -18 26 32" width="74" aria-hidden="true">${FACE}</svg></div><div class="tot"><div><span class="big" data-n="${s.length}">${s.length}</span><br>${s.length===1?'antrenament':'antrenamente'}</div><div><span class="big">${wk}/5</span><br>săptămâna asta</div><div><span class="big">${ro(kg())}</span><br>kg</div></div></div></header>
+<div class="in"><h2>Greutatea corpului</h2><div class="w"><label><input id="bw" inputmode="decimal" autocomplete="off" placeholder="${ro(kg())}" aria-label="Greutatea ta în kilograme">kg</label><button class="main" data-a="kg">Salvează</button></div>
+${k.slice(0,12).map((x,i)=>{const d=num(x.kg)-(k[i+1]?num(k[i+1].kg):69);return`<div class="li"><span><b>${ro(num(x.kg))} kg</b> <small>${d>0?'+':''}${ro(d)} kg, ${nice(x.at)}</small></span><button class="sec" data-a="del" data-i="${esc(x.id)}">Șterge</button></div>`}).join('')||'<p class="mut">Pornești de la 69 kg și 1,80 m. Scrie aici când te cântărești.</p>'}
+${best.length?`<h2>De la prima dată până acum</h2>${best.map(b=>{const u=E[b[0]].sec?' sec':E[b[0]].bw?' rep':' kg';return`<div class="li"><span>${E[b[0]].n}</span><b>${ro(b[1])} → ${ro(b[2])}${u}</b></div>`}).join('')}`:''}
+<h2>Antrenamente făcute</h2>${s.slice(0,40).map(x=>`<div class="li"><span><b>${esc(wn(x.w))}</b> <small>${nice(x.at)}, ${Object.values(x.ex||{}).reduce((a,b)=>a+b.length,0)} serii</small></span><button class="sec" data-a="del" data-i="${esc(x.id)}">Șterge</button></div>`).join('')||'<p class="mut">Încă niciunul. Primul apare aici după ce apeși „Termină și salvează”.</p>'}
+<h2>Mută datele</h2><p class="mut">Copiază antrenamentele, greutatea și mesele, apoi lipește-le în cealaltă variantă a aplicației. Filmările nu se copiază.</p><div class="act"><button class="sec" data-a="copy">Copiază datele</button></div><label for="in" class="mut">Ai date copiate din cealaltă variantă? Lipește-le aici.</label><textarea id="in" autocomplete="off" spellcheck="false"></textarea><div class="act"><button class="main" data-a="paste">Adu datele</button></div>
+<p class="mut" id="st"></p></div>`}};
+const plan=i=>{const v=items['p-'+i];return v?.v===2&&Array.isArray(v.pick)?v.pick:PLAN[i]};
+function fd(i=now()){const v=items['f-'+day(dt(i))],ok=v&&Array.isArray(v.pick)&&(v.v===2||i<now()||(v.ate||[]).slice(0,4).some(Boolean));return{t:'f',v:2,at:Date.now(),pick:[...(ok?v.pick:plan(i))],ate:[...(v?.ate||[0,0,0,0])]}}
+const dish=f=>M.map((m,i)=>m[1][f.pick[i]]||m[1][0]);
+const hm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const hour=()=>{const h=num(items.ora?.min);return h>=360&&h<=1230?h:1080};
+// minute de la miezul nopții: m = cele 4 mese, tr = antrenament, su = shake + creatină
+function sched(d){const T=hour(),su=T+75;
+  if(d>4)return{m:[540,810,1020,1200],su:1020};
+  if(T<600)return{m:[T+120,810,1020,1200],tr:T,su};
+  if(T<720)return{m:[T-120,T+135,1050,1230],tr:T,su};
+  if(T<900)return{m:[480,T+135,T-90,1230],tr:T,su};
+  return{m:[480,780,T-90,T+135],tr:T,su}}
+const bought=()=>{const b=load('buy',{});return b.w===day(mon())?b.x||{}:{}};
+function count(){if(!play)return;document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();if(!n)return;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/600));e.textContent=k<1?Math.round(n*(1-(1-k)**3)):n;if(k<1)requestAnimationFrame(f)})(t0)})}
+const stat=()=>{const s=$('#st');if(s)s.textContent='Totul e salvat doar pe acest telefon. Dacă ștergi aplicația, se șterg și datele.'};
+function draw(top){
+  const old=[...document.querySelectorAll('.dots button')].map(b=>b.style.getPropertyValue('--k')),ob=$('.bar i')?.style.width;
+  app.innerHTML=V[tab]();document.body.dataset.w=tab==='food'?'F':tab==='prog'?'P':draft?.w||next();document.body.classList.toggle('still',!play);
+  app.className=top?'go'+(dir<0?' back':''):'';dir=0;
+  if(top)count();else{document.querySelectorAll('.dots button').forEach((b,i)=>{const k=b.style.getPropertyValue('--k');if(old[i]&&old[i]!==k){b.style.setProperty('--k',old[i]);b.offsetWidth;b.style.setProperty('--k',k)}});const w=$('.bar i');if(w&&ob){const n=w.style.width;w.style.width=ob;w.offsetWidth;w.style.width=n}}
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));stat();showClip();if(top)scrollTo(0,0);
+}
+// ---------- Pauză și mesaje
+let end=0,len=90,ac=null,tt=0;
+const beep=()=>{try{[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch{}try{navigator.vibrate?.([200,100,200])}catch{}};
+function rest(){
+  if(!end)return;const l=Math.ceil((end-Date.now())/1000);
+  if(l<=0){end=0;$('#rest').hidden=true;beep();say('Pauza s-a terminat. Următoarea serie!');return}
+  $('#rest').hidden=false;$('#rf').style.transform=`scaleX(${Math.min(1,(end-Date.now())/1000/len)})`;$('#rt').textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');
+}
+setInterval(rest,250);
+let undo=null;
+function say(t,u){const e=$('#toast');clearTimeout(tt);undo=u||null;e.innerHTML=`<span>${esc(t)}</span>${u?'<button data-a="undo">Anulează</button>':''}`;e.hidden=false;tt=setTimeout(()=>e.hidden=true,u?7000:3500)}
+// ---------- Acțiuni
+const A={
+paste(){const t=$('#in').value.trim();let o;try{if(!t.startsWith('SALA1'))throw 0;o=JSON.parse(t.slice(5))}catch{return say('Textul nu e complet. Copiază din nou datele și lipește tot.')}
+  let n=0;for(const k in o)if(/^([sfkp]-[\d-]+|ora)$/.test(k)&&o[k]&&typeof o[k]==='object'){items[k]=o[k];n++}
+  save('items',items);if(!started())fresh(next());draw(1);say(n?'Gata, datele sunt aici.':'Nu am găsit date de adus.')},
+copy(){const o={};for(const k in items)if(!k.startsWith('v-')&&!items[k].del)o[k]=items[k];const t='SALA1'+JSON.stringify(o);(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>say('Date copiate.'),()=>say('Telefonul nu m-a lăsat să copiez. Mai încearcă o dată.'))},
+noclip(){const k='v-'+W[draft.w][draft.i],o=items[k];put(k,{...o,del:1});draw();say('Filmare scoasă.',()=>{put(k,o);draw()});setTimeout(()=>{if(items[k]?.del&&items[k].id===o.id)assets?.delete(o.id).catch(()=>{})},9000)},
+play(){play=!play;if($('#clip')){vid.controls=!play;play?vid.play().catch(()=>{}):vid.pause()}document.body.classList.toggle('still',!play);$('.pl').textContent=play?'Oprește animația':'Pornește animația'},
+go(i){dir=+i<draft.i?-1:1;draft.i=+i;clock=0;save('draft',draft);draw(1)},prev(){A.go(draft.i-1)},next(){A.go(draft.i+1)},
+tick(i){const x=W[draft.w][draft.i],s=draft.ex[x][i];s[2]=s[2]?0:1;save('draft',draft);
+  if(s[2]){try{ac??=new AudioContext();ac.resume()}catch{}len=E[x].r[0]>=10||E[x].bw||E[x].sec?60:90;end=Date.now()+len*1000;$('#toast').hidden=true;rest()}else{end=0;$('#rest').hidden=true}draw()},
+wk(w,b){w=+w;if(w>4)return say('Sâmbăta și duminica sunt zile de pauză.');if(w===+draft.w){if(b?.dataset.top)scrollTo(0,0);return}const o=draft;dir=w<o.w?-1:1;clock=0;fresh(w);draw(1);if(Object.values(o.ex).some(a=>a.some(s=>s[2])))say('Ai trecut la '+Z[w].toLowerCase()+'. Seriile bifate au fost scoase.',()=>{draft=o;save('draft',o);draw(1)})},
+finish(){const o=draft,ex={};for(const x in o.ex){const d=o.ex[x].filter(s=>s[2]).map(s=>({k:num(s[0]),r:num(s[1])}));if(d.length)ex[x]=d.map(s=>[s.k,s.r])}
+  const id='s-'+Date.now();put(id,{t:'s',w:o.w,at:Date.now(),ex});end=0;$('#rest').hidden=true;fresh(next());tab='prog';draw(1);
+  let n=0,t=0;for(const x in ex)for(const[a,b]of ex[x]){n++;t+=a*b*(E[x].one?1:2)}
+  document.body.dataset.w=o.w;undo=()=>{put(id,{...items[id],del:1});draft=o;save('draft',o);tab='azi';draw(1)};
+  const w=$('#win');w.innerHTML=(play?Array.from({length:14},(_,i)=>`<s style="left:${(i*37)%100}%;width:${34+i%4*12}px;height:${34+i%4*12}px;animation-duration:${2.4+i%5*.6}s;animation-delay:-${i*.43}s"></s>`).join(''):'')+`<h1>Bravo!</h1><p>${WN[o.w]}: antrenament salvat.</p><div class="tot"><div><span class="big" data-n="${n}">${n}</span><br>${n===1?'serie':'serii'}</div>${t?`<div><span class="big" data-n="${Math.round(t)}">${Math.round(t)}</span><br>kg ridicate în total</div>`:''}</div><p>${+o.w===4?'Sâmbătă și duminică ai pauză. Luni o iei de la capăt.':'Urmează '+Z[+o.w+1].toLowerCase()+': '+WN[+o.w+1].toLowerCase()+'.'}</p><button class="main" data-a="close">Gata</button><button class="sec" data-a="undo">Anulează salvarea</button>`;
+  w.hidden=false;count();w.querySelector('.main').focus()},
+gym(){tab='azi';if(sel!==+draft?.w)A.wk(sel);draw(1)},
+close(){$('#win').hidden=true;$('#win').innerHTML='';draw(1)},
+ate(i){const f=fd(sel);f.ate[i]=f.ate[i]?0:1;put('f-'+day(dt(sel)),f);draw()},
+swap(i){const f=fd(sel);f.pick[i]=(f.pick[i]+1)%M[i][1].length;put('f-'+day(dt(sel)),f);put('p-'+sel,{t:'p',v:2,at:Date.now(),pick:f.pick});draw()},
+day(i,b){dir=+i<sel?-1:1;sel=+i;const y=scrollY;draw(1);if(!b?.dataset.top)scrollTo(0,y)},
+buy(x){const b=bought();b[x]=b[x]?0:1;save('buy',{w:day(mon()),x:b});draw()},
+kg(){const v=num($('#bw').value);if(v<30||v>250)return say('Scrie greutatea în kilograme, de exemplu 69,5.');put('k-'+day(),{t:'k',at:Date.now(),kg:v});draw();say('Greutate salvată.')},
+del(id){const o=items[id];if(!o)return;put(id,{...o,del:1});draw();say('Șters.',()=>{put(id,o);draw()})},
+undo(){const u=undo;$('#win').hidden=true;$('#win').innerHTML='';$('#toast').hidden=true;u?.()},more(){end+=30000;rest()},skip(){end=0;$('#rest').hidden=true}
+};
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){tab=b.dataset.tab;sel=now();draw(1)}else if(A[b.dataset.a]){const a=b.dataset.a,i=b.dataset.i;A[a](i,b);if(['tick','ate','swap','day','buy','wk'].includes(a)){const n=app.querySelector(`[data-a="${a}"][data-i="${i}"]${b.dataset.top?'[data-top]':''}`);n?.focus({preventScroll:true});if(n&&a!=='day'&&a!=='wk')n.classList.add('pop')}}});
+addEventListener('input',e=>{const d=e.target.dataset;if(d.s===undefined)return;const a=draft.ex[W[draft.w][draft.i]];a[d.s][d.f]=e.target.value;
+  if(d.f==='0')for(let j=+d.s+1;j<a.length;j++)if(!a[j][2]){a[j][0]=e.target.value;const n=$('#kg'+j);if(n)n.value=e.target.value}save('draft',draft)});
+addEventListener('change',e=>{if(e.target.id==='vf'){const f=e.target.files[0];if(f)addClip(f,W[draft.w][draft.i]);return}if(e.target.id!=='ora')return;put('ora',{t:'c',at:Date.now(),min:+e.target.value});draw();$('#ora')?.focus({preventScroll:true})});
+addEventListener('focusin',e=>{if(e.target.matches('.set input'))e.target.select()});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bw')A.kg()});
+let seen=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==day()){seen=day();sel=now();draw()}});
+let tx=null,ty=0;addEventListener('touchstart',e=>{tx=e.target.closest?.('header')?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(x)<55||Math.abs(y)>Math.abs(x))return;const s=x<0?1:-1;if(tab==='azi'&&W[draft.w][draft.i+s])A.go(draft.i+s);if(tab==='food'&&Z[sel+s])A.day(sel+s)});
+if(started()&&!W[draft.w]){const ex={};for(const x in draft.ex){const d=draft.ex[x].filter(s=>s[2]).map(s=>[num(s[0]),num(s[1])]);if(d.length)ex[x]=d}put('s-'+Date.now(),{t:'s',w:draft.w,at:Date.now(),ex});fresh(next())}
+draw();requestAnimationFrame(anim);
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
