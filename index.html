@@ -103,13 +103,20 @@ body::after{content:"";position:fixed;inset:auto 0 0;height:calc(44px + env(safe
 .hr{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}.hr select{font:italic 800 26px "Barlow Condensed",sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--f);background:var(--soft);color:var(--ink)}
 #clip{display:grid;place-items:center;min-height:240px;margin:12px 0 4px}#clip video{display:block;max-width:100%;max-height:min(420px,56vh);border-radius:20px;background:#000}
 .up{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--f);border-radius:14px;font-weight:600;padding:0 16px;cursor:pointer;position:relative}.up input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.up:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+nav button{font-size:13px;padding:0 2px}
+.duo{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;margin:14px 0 18px}#ava{width:104px}.mou{opacity:0}#ava.on .mou{opacity:1;transform-origin:0 7px;animation:mou .28s ease-in-out infinite alternate}@keyframes mou{from{transform:scaleY(.25)}}
+#bub{background:#1c2720;border-radius:20px;padding:14px 16px;margin:0;position:relative;font-size:17px;overflow-wrap:anywhere}#bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:#1c2720}
+#mic{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;border-radius:24px;background:#2be56b;color:#041008;font:italic 800 32px/1 "Barlow Condensed",sans-serif}#mic svg{width:34px}#mic.on{animation:beat .7s ease-in-out infinite alternate}@keyframes beat{to{box-shadow:0 0 0 12px rgb(43 229 107/.25)}}
+#ff{display:grid;grid-template-columns:1fr auto;gap:10px}#ff input{min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips .sec{min-height:44px;font-size:15px;padding:0 13px}
+.ms{margin:16px 0;display:grid;gap:8px}.ms p{margin:0;padding:11px 15px;border-radius:18px;max-width:88%;overflow-wrap:anywhere}.me{justify-self:end;background:var(--f);color:var(--on)}.it{justify-self:start;background:var(--soft)}
 header{padding-top:calc(22px + env(safe-area-inset-top,0px))}#in{width:100%;min-height:90px;font:16px/1.4 Barlow,sans-serif;background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px}button,nav{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 </style></head><body data-w="A">
 <main id="app"></main>
 <div id="win" role="dialog" aria-label="Antrenament salvat" hidden></div>
 <div id="rest" hidden><i id="rf"></i><b id="rt" role="timer"></b><button data-a="more">+30 s</button><button data-a="skip">Gata</button></div>
 <div id="toast" role="status" hidden></div>
-<nav id="nav"><button data-tab="azi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4M6 6v12M6 12h12M18 6v12M22 10v4"/></svg>Antrenament</button><button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-3 2-4 6-3 10h3"/></svg>Mâncare</button><button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10M15 5h6v6"/></svg>Progres</button></nav>
+<nav id="nav"><button data-tab="azi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4M6 6v12M6 12h12M18 6v12M22 10v4"/></svg>Antrenament</button><button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-3 2-4 6-3 10h3"/></svg>Mâncare</button><button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10M15 5h6v6"/></svg>Progres</button><button data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>Asistent</button></nav>
 <script>
 {
 // ---------- Exerciții. Poziție: șold x,y, unghi trunchi, picior, mână, [picior 2], [mână 2]
@@ -363,16 +370,16 @@ ${started()&&draft.i<l.length-1?'<div class="act"><button class="sec" data-a="fi
 <h2>Regulile simple</h2><ul><li>Încălzire 5 minute: mers pe loc, rotiri de brațe, 10 genuflexiuni fără greutate și o serie ușoară.</li><li>Lasă mereu 1-2 repetări în rezervă. Cu 5 zile pe săptămână nu trebuie să tragi până nu mai poți.</li><li>Primele două săptămâni fă doar 2 serii la fiecare exercițiu, până te obișnuiești.</li><li>Când faci maximul de repetări la toate seriile, crești greutatea.</li><li>Dacă ratezi o zi, continuă cu ziua următoare. Dacă ești rupt de oboseală, ia pauză.</li><li>Dacă te doare o articulație sau ai o durere ascuțită, oprește exercițiul.</li></ul></div>`},
 food(){
   const f=fd(sel),k=kg(),T=Math.round(k*41/50)*50,P=Math.round(k*2/5)*5,cur=dish(f);
-  const sum=(j,a)=>cur.reduce((s,c,i)=>s+(!a||f.ate[i]?c[j]:0),0),sh=f.ate[4]?1:0,ek=sum(2,1)+270*sh,ep=sum(3,1)+34*sh;
+  const sum=(j,a)=>cur.reduce((s,c,i)=>s+(!a||f.ate[i]?c[j]:0),0),sh=f.ate[4]?1:0,ek=sum(2,1)+270*sh+xsum(f,'k'),ep=sum(3,1)+34*sh+xsum(f,'p');
   const need={lapte:2100};Z.forEach((_,d)=>fd(d).pick.forEach((q,i)=>{const w=(ING[i][q]||ING[i][0]).split(' ');for(let j=0;j<w.length;j+=2)need[w[j]]=(need[w[j]]||0)+ +w[j+1]}));
   const amt=(n,u)=>u==='b'?n+' buc.':n>=1000?ro(Math.ceil(n/100)/10)+(u==='l'?' l':' kg'):Math.ceil(n/10)*10+(u==='l'?' ml':' g'),B=bought();
   return `<header><div class="in"><h1>${Z[sel]}${sel===now()?', azi':''}</h1><div class="days">${Z.map((z,i)=>`<button data-a="day" data-i="${i}" aria-pressed="${i===sel}" aria-label="${z}">${z.slice(0,2)}<b>${dt(i).getDate()}</b></button>`).join('')}</div>
 <p>Apasă pe o zi ca să-i vezi meniul.</p>
 <div class="tot"><div><span class="big" data-n="${ek}">${ek}</span><br>din circa ${T} kcal</div><div><span class="big" data-n="${ep}">${ep}</span><br>din circa ${P} g proteine</div></div><div class="bar"><i style="width:${Math.min(100,ek/T*100)}%"></i></div></div></header>
-<div class="in">${sel>4?'':`<label class="hr" for="ora">La ce oră te antrenezi?<select id="ora">${Array.from({length:30},(_,i)=>360+i*30).map(t=>`<option value="${t}" ${t===hour()?'selected':''}>${hm(t)}</option>`).join('')}</select></label><p class="mut">Orele de mai jos se schimbă singure. Alege o oră pe care o poți ține de luni până vineri.</p>`}
+<div class="in">${f.x.length?`<h2 style="margin-top:6px">Ce i-ai spus asistentului</h2>${f.x.map((a,i)=>`<div class="li"><span><b>${esc(a.n)}</b> <small>${a.g?num(a.g)+' g, ':''}${num(a.k)} kcal, ${num(a.p)} g proteine</small></span><button class="sec" data-a="unx" data-i="${i}">Șterge</button></div>`).join('')}<br>`:''}${sel>4?'':`<label class="hr" for="ora">La ce oră te antrenezi?<select id="ora">${Array.from({length:30},(_,i)=>360+i*30).map(t=>`<option value="${t}" ${t===hour()?'selected':''}>${hm(t)}</option>`).join('')}</select></label><p class="mut">Orele de mai jos se schimbă singure. Alege o oră pe care o poți ține de luni până vineri.</p>`}
 ${(()=>{const S=sched(sel),n=new Date(),nm=n.getHours()*60+n.getMinutes(),box=(ic,l,h,p,sm,i,ex='',why='')=>`<div class="meal ${f.ate[i]?'ok':''}">${ic}<div><span class="mut">${l}</span><h3>${h}</h3><p>${p}</p>${why?`<p class="why">${why}</p>`:''}<small>${sm}</small></div>${i===null?'':`<button class="tick" data-a="ate" data-i="${i}" aria-pressed="${!!f.ate[i]}" aria-label="Gata: ${h}">${tick}</button>`}${ex}</div>`;
   const svg=(c,x)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="${c}"/>${x}</svg>`;
-  const L=M.map((m,i)=>({t:S.m[i],ok:f.ate[i],h:box(pic(i,f.pick[i]),m[0],cur[i][0],cur[i][1],`circa ${cur[i][2]} kcal, ${cur[i][3]} g proteine`,i,`<button class="sec" data-a="swap" data-i="${i}">Schimbă</button>`,S.tr&&S.m[i]===S.tr-90?'Cu o oră și jumătate înainte de antrenament, ca să ai energie.':S.tr&&S.m[i]===S.tr-120?'Cu două ore înainte de antrenament.':'')}));
+  const L=M.map((m,i)=>({t:S.m[i],ok:f.ate[i]||f.rep[i],h:box(pic(i,f.pick[i]),m[0],cur[i][0],cur[i][1],`circa ${cur[i][2]} kcal, ${cur[i][3]} g proteine`,i,`<button class="sec" data-a="swap" data-i="${i}">Schimbă</button>`,f.rep[i]?'Ai mâncat altceva aici, e în lista de sus.':S.tr&&S.m[i]===S.tr-90?'Cu o oră și jumătate înainte de antrenament, ca să ai energie.':S.tr&&S.m[i]===S.tr-120?'Cu două ore înainte de antrenament.':'')}));
   if(S.tr)L.push({t:S.tr,ok:sel===now()&&doneToday(),h:box(svg('#2be56b',st('M14 30v20M24 22v36M24 40h32M56 22v36M66 30v20','#041008',7)),'Antrenament',WN[sel],'circa 50-60 de minute, cu încălzire',S.tr<600?'Ți-e foame înainte? Mănâncă o banană.':'Bea apă între serii.',null,'<button class="sec" data-a="gym">Începe</button>')});
   L.push({t:S.su,ok:f.ate[4]&&f.ate[5],h:box(svg('#0a7a38',SHK),S.tr?'Imediat după antrenament':'La gustare','Shake cu proteină','o măsură de praf (30 g) în 300 ml lapte','circa 270 kcal, 34 g proteine',4)+box(svg('#26332b',CRE),S.tr?'Odată cu shake-ul':'Și în zilele de pauză','Creatină','3-5 g, cam o linguriță. O poți pune direct în shake.','Bea și un pahar mare de apă.',5)});
   L.sort((a,b)=>a.t-b.t);const nx=sel===now()?L.find(x=>!x.ok&&x.t>=nm-45):0;
@@ -394,7 +401,7 @@ ${best.length?`<h2>De la prima dată până acum</h2>${best.map(b=>{const u=E[b[
 <h2>Mută datele</h2><p class="mut">Copiază antrenamentele, greutatea și mesele, apoi lipește-le în cealaltă variantă a aplicației. Filmările nu se copiază.</p><div class="act"><button class="sec" data-a="copy">Copiază datele</button></div><label for="in" class="mut">Ai date copiate din cealaltă variantă? Lipește-le aici.</label><textarea id="in" autocomplete="off" spellcheck="false"></textarea><div class="act"><button class="main" data-a="paste">Adu datele</button></div>
 <p class="mut" id="st"></p></div>`}};
 const plan=i=>{const v=items['p-'+i];return v?.v===2&&Array.isArray(v.pick)?v.pick:PLAN[i]};
-function fd(i=now()){const v=items['f-'+day(dt(i))],ok=v&&Array.isArray(v.pick)&&(v.v===2||i<now()||(v.ate||[]).slice(0,4).some(Boolean));return{t:'f',v:2,at:Date.now(),pick:[...(ok?v.pick:plan(i))],ate:[...(v?.ate||[0,0,0,0])]}}
+function fd(i=now()){const v=items['f-'+day(dt(i))],ok=v&&Array.isArray(v.pick)&&(v.v===2||i<now()||(v.ate||[]).slice(0,4).some(Boolean));return{t:'f',v:2,at:Date.now(),pick:[...(ok?v.pick:plan(i))],ate:[...(v?.ate||[0,0,0,0])],x:Array.isArray(v?.x)?[...v.x]:[],rep:[...(v?.rep||[0,0,0,0])]}}
 const dish=f=>M.map((m,i)=>m[1][f.pick[i]]||m[1][0]);
 const hm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const hour=()=>{const h=num(items.ora?.min);return h>=360&&h<=1230?h:1080};
@@ -446,7 +453,7 @@ finish(){const o=draft,ex={};for(const x in o.ex){const d=o.ex[x].filter(s=>s[2]
   w.hidden=false;count();w.querySelector('.main').focus()},
 gym(){tab='azi';if(sel!==+draft?.w)A.wk(sel);draw(1)},
 close(){$('#win').hidden=true;$('#win').innerHTML='';draw(1)},
-ate(i){const f=fd(sel);f.ate[i]=f.ate[i]?0:1;put('f-'+day(dt(sel)),f);draw()},
+ate(i){const f=fd(sel);f.ate[i]=f.ate[i]?0:1;if(f.rep[i])f.rep[i]=0;put('f-'+day(dt(sel)),f);draw()},
 swap(i){const f=fd(sel);f.pick[i]=(f.pick[i]+1)%M[i][1].length;put('f-'+day(dt(sel)),f);put('p-'+sel,{t:'p',v:2,at:Date.now(),pick:f.pick});draw()},
 day(i,b){dir=+i<sel?-1:1;sel=+i;const y=scrollY;draw(1);if(!b?.dataset.top)scrollTo(0,y)},
 buy(x){const b=bought();b[x]=b[x]?0:1;save('buy',{w:day(mon()),x:b});draw()},
@@ -463,6 +470,229 @@ addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bw')A.kg()});
 let seen=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==day()){seen=day();sel=now();draw()}});
 let tx=null,ty=0;addEventListener('touchstart',e=>{tx=e.target.closest?.('header')?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(x)<55||Math.abs(y)>Math.abs(x))return;const s=x<0?1:-1;if(tab==='azi'&&W[draft.w][draft.i+s])A.go(draft.i+s);if(tab==='food'&&Z[sel+s])A.day(sel+s)});
+// ---------- Asistentul. Merge fără internet: recunoaște mâncarea dintr-o listă și compară cu ținta zilei.
+// nume | cum se recunoaște | kcal la 100 g | proteine la 100 g | porție g | bucată sau felie g | l = legumă ori fruct
+const FOOD=`Shake cu proteină|shake\\w*( (de|cu) proteina\\w*)?( cu lapte)?|82|10.3|330|330|
+Proteină praf|(praf de )?proteina praf|400|80|30|30|
+Unt de arahide|unt de arahide|600|25|20|20|
+Piept de pui|piept\\w*( de)? (pui|curcan)|160|30|150|150|
+Pulpă de pui|(pulp|copan)\\w*( de)?( pui| curcan)?|185|25|150|110|
+Aripioare de pui|aripi\\w*( de pui)?|250|24|150|35|
+Șnițel|snitel\\w*( de (pui|porc))?|250|20|150|130|
+Crispy de pui|crispy\\w*( de pui)?|270|18|150|40|
+Ficăței|fica\\w*( de pui)?|165|25|150|40|
+Shaorma|(shaorm|saorm|sha?worm)\\w*( de| cu)?( pui)?( mare| mica)?|210|11|400|400|
+Kebab|kebab\\w*|220|11|350|350|
+Friptură de porc|(friptur\\w*|cotlet\\w*|ceafa|carne)( de)? porc|250|26|150|150|
+Friptură de vită|(friptur\\w*|carne|antricot\\w*|muschi\\w*)( de)? vita|220|28|150|150|
+Pui|(friptur\\w* de |carne de )?(pui|curcan)|190|27|150|150|
+Friptură|friptur\\w*|cotlet\\w*|ceafa|gratar|230|26|150|150|
+Burger|(ham)?burger\\w*|cheeseburger\\w*|250|13|250|250|
+Sandviș|(sandvi|sendvi|sandwi)\\w*( cu sunca| cu cascaval| cu salam)?|250|12|160|160|
+Hot dog|hot ?dog\\w*|260|10|150|150|
+Pizza|pizz\\w*|265|11|350|110|
+Lasagna|lasagn\\w*|150|9|350|300|
+Paste cu carne|(paste|spaghete|macaroane)( cu carne\\w*( tocata)?| bolognese| carbonara)|165|9|380|380|
+Paste|paste|spaghete|macaroane|150|5.5|300|300|
+Pilaf cu pui|pilaf\\w*( cu pui)?|150|8|380|380|
+Orez cu lapte|orez cu lapte|120|3.5|300|300|l0
+Orez|orez\\w*|130|2.7|200|200|
+Cartofi prăjiți|cartofi prajiti|cartofi pai|300|3.5|150|150|
+Piure|piure\\w*( de cartofi)?|105|2|250|250|
+Cartofi|cartof\\w*( la cuptor| fierti| copti| noi)?|95|2.2|250|130|
+Mămăligă|mamalig\\w*|85|2|250|250|
+Sarmale|sarma\\w*|140|6.5|350|75|
+Ciorbă cu carne|(ciorb|supa|supe|bors)\\w*( de| cu)?( burta| vacuta| perisoare| carne| pui| fasole| legume| galuste| taitei)?|60|4|400|400|
+Tocăniță cu carne|(tocan|tocanit|gulas|ghiveci)\\w*( de| cu)?( porc| pui| vita| carne)?|120|9|350|350|
+Fasole|(iahnie de )?fasole\\w*( batuta)?|115|6.5|300|300|
+Chifteluțe|(chift|parjoal|perisoar)\\w*|240|16|150|40|
+Mici|mici|mititei|270|15|180|60|
+Cârnați|carnat\\w*|carnac\\w*|310|14|120|80|
+Crenvurști|cren\\w*|270|11|100|50|
+Carne tocată|carne tocata|230|20|130|130|
+Carne|carne|220|25|150|150|
+Somon|somon\\w*|205|22|150|150|
+Ton|(conserv\\w* de )?ton\\w*|115|25|80|80|
+Pește|peste|pastrav\\w*|macrou\\w*|crap|cod|170|21|180|180|
+Omletă|omlet\\w*|155|11|180|180|
+Ouă|oua?|oul|ochiuri|150|12.6|110|55|
+Salam|salam\\w*|390|20|45|10|
+Șuncă|sunca|prosciutto|jambon|110|18|50|17|
+Bacon|bacon|kaiser|420|20|40|12|
+Pate|pate\\w*|290|11|50|50|
+Brânză de vaci|branz\\w* (de vaci|dulce)|cottage( cheese)?|105|13|150|150|
+Telemea|telemea|branza( sarata| feta| de oaie)?|feta|260|17|50|30|
+Cașcaval|cascaval\\w*|mozzarella|350|25|40|20|
+Iaurt grecesc|iaurt\\w* grecesc|skyr|95|8.5|150|150|
+Iaurt|iaurt\\w*|sana|62|3.8|150|150|
+Chefir|chefir\\w*|kefir|lapte batut|55|3.3|330|330|
+Smântână|smantan\\w*|200|2.5|30|30|
+Lapte|lapte\\w*|50|3.3|250|250|
+Ovăz|(fulgi de )?ovaz|375|13|80|80|
+Musli|musli|muesli|granola|385|10|70|70|
+Cereale|cereale\\w*|fulgi de porumb|375|7|50|50|
+Clătite|clatit\\w*|210|7|180|60|
+Gogoși|gogos\\w*|360|6|80|80|
+Covrig|covrig\\w*|290|9|80|80|
+Croissant|cro(is|as)\\w*|400|7|70|70|
+Plăcintă|placint\\w*|merdenea\\w*|300|8|150|150|
+Cozonac|cozonac\\w*|350|8|100|60|
+Prăjitură|(prajitur|tort|chec|ecler|savarin)\\w*|350|5|110|110|
+Biscuiți|biscui\\w*|460|7|40|8|
+Ciocolată|ciocolat\\w*|baton\\w*|540|7|40|40|
+Înghețată|inghetat\\w*|210|4|100|100|
+Chipsuri|chips\\w*|530|6|60|60|
+Popcorn|popcorn|floricele|450|10|50|50|
+Lipie|lipi[ei]\\w*|tortilla|290|8.5|80|80|
+Chiflă|chifl\\w*|270|9|70|70|
+Pâine|pain[ei]\\w*|toast\\w*|250|8.5|70|35|
+Unt|unt|740|.8|10|10|
+Maioneză|maionez\\w*|680|1|15|15|
+Ketchup|ketchup|mustar|100|1.5|20|20|
+Ulei|ulei\\w*|885|0|10|10|
+Gem|gem\\w*|dulceata|250|.4|20|20|
+Miere|miere\\w*|305|.3|20|20|
+Zahăr|zahar\\w*|400|0|5|5|
+Nuci|(nuc[ia]|alune|migdal\\w*|caju|arahide|fistic|semint\\w*)|620|20|30|5|
+Banană|banan\\w*|89|1.1|120|120|l
+Măr|mar|mere|marul|52|.3|160|160|l
+Portocală|portocal\\w*|47|.9|180|180|l
+Mandarine|mandarin\\w*|clementin\\w*|50|.8|150|75|l
+Pară|para|pere|57|.4|170|170|l
+Struguri|strugur\\w*|69|.7|150|150|l
+Pepene|pepene\\w*|30|.6|300|300|l
+Fructe|(fruct|capsun|afin|zmeur|kiwi|piersic|prun|cirese|caise)\\w*|50|.8|150|80|l
+Avocado|avocado|160|2|100|150|l
+Salată|salat\\w*( de varza| verde| de rosii| de cruditati)?|60|1.2|200|200|l
+Legume|(legum|varza|rosi|castravet|ardei|morcov|broccoli|mazare|dovle|vinete|ciuperc|spanac|muratur|porumb)\\w*|40|1.7|150|100|l
+Bere|beri|bere\\w*|43|.4|500|500|
+Vin|vin|80|0|150|150|
+Suc|(suc|cola|pepsi|fanta|sprite)\\w*|42|0|330|330|
+Cafea cu lapte|(cafea cu lapte|latte|cappuccino\\w*)|40|2|250|250|
+Cafea|cafe\\w*|espresso|2|.1|100|100|
+Ceai|ceai\\w*|1|0|250|250|
+Apă|apa|0|0|250|250|`.split('\n').map(l=>{const a=l.split('|'),c=a.pop(),[k,p,g,u]=a.splice(-4).map(Number);return{n:a.shift(),re:new RegExp('(?:'+a.join('|')+')(?![a-z])','y'),k,p,g,u,l:c==='l'}});
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d),(\d)/g,'$1.$2').replace(/[^a-z0-9.? ]+/g,m=>/[,;!\n]/.test(m)?' , ':' ').replace(/\.(?!\d)/g,' , ').replace(/(\d)(g|gr|kg|ml|l)\b/g,'$1 $2').replace(/\?/g,' ? ').replace(/\s+/g,' ').trim();
+const NW={un:1,o:1,una:1,unul:1,doi:2,doua:2,trei:3,patru:4,cinci:5,sase:6,sapte:7,opt:8,noua:9,zece:10,douazeci:20,treizeci:30,patruzeci:40,cincizeci:50,saizeci:60,saptezeci:70,optzeci:80,nouazeci:90,jumatate:.5,jumate:.5,sfert:.25,cateva:3,niste:0};
+const UN=[[/^(g|gr|gram|grame|mililitri|ml)$/,()=>1,1],[/^(kg|kil|kile|kilogram\w*|l|litru|litri)$/,()=>1000,1],[/^(feli[ei]|bucat[ai]|bucati|buc|conserv[ae]|cutii?|cutie)$/,f=>f.u],[/^lingurit[ae]$/,()=>5],[/^linguri?a?$/,()=>15],[/^(can[ai]|pahar\w*|cesti|ceasca)$/,()=>250],[/^(farfuri[ei]|porti[ei]|castro\w*|bol\w*)$/,f=>f.g],[/^(pumn\w*)$/,()=>30],[/^(masur[ai]|cup[ae])$/,()=>30]];
+// scoate mâncarea și cantitățile dintr-o propoziție
+function foods(t){
+  const out=[],lost=[];let i=0,q=null,u=null;
+  const num1=w=>/^\d+(\.\d+)?$/.test(w)?+w:NW[w];
+  const word=j=>{const m=/^[^ ]+/.exec(t.slice(j));return m?m[0]:''};
+  const skip=/^(am|mai|mancat|baut|luat|bagat|servit|si|cu|de|din|la|pe|in|azi|astazi|dimineata|seara|acum|apoi|dupa|iar|dar|eu|vreo|cam|aproximativ|circa|mic|micul|dejun|dejunul|pranz|pranzul|cina|gustare|gustarea|masa|ora|ceva|putin|putina|multa|mult|mare|mici?a?|alba|albe|proaspat\w*|fiert\w*|prajit\w*|copt\w*|gratar|cuptor|intreag\w*|a|al|ale|fost|era|asa|bine|pentru|langa|plus|fara|sos|sa|mi|ca|tot|toata|ei|deci|gen|bun|buna|ok|tocmai|,|\?|ieri|noapte|pot|vreau|voie|mananc|manc|are|au|cate|calorii|proteine|as|vrea|e|este|ce|daca|beau|iau|sunt|cat|cata|salut|buna|hei|unu)$/;
+  while(i<t.length){
+    if(t[i]===' '){i++;continue}
+    let f=null,m;for(const x of FOOD){x.re.lastIndex=i;if((m=x.re.exec(t))){f=x;break}}
+    // „mici” după un număr sau singur e mâncare, „o cafea mică” nu
+    if(f){i+=m[0].length;let g;
+      if(q===null&&!u){const r=/^ (?:cam |vreo |circa )?(\d+(?:\.\d+)?) (?:de )?(g|gr|grame|ml|kg)(?![a-z])( de )?/.exec(t.slice(i));if(r&&!r[3]){g=+r[1]*(r[2]==='kg'?1000:1);i+=r[0].length}}
+      if(g===undefined)g=u?(q??1)*u[1](f):q?(q<1?q*Math.max(f.g,f.u):q*(q>=20?1:f.u)):f.g;
+      if(g>0){g=Math.min(g,3000);out.push({n:f.n,g:Math.round(g),k:Math.round(f.k*g/100),p:Math.round(f.p*g/100),l:f.l?1:0,s:q!==null||u!==null||m[0]===''?1:0})}
+      q=u=null;continue}
+    const w=word(i);i+=w.length;const n=num1(w);
+    if(n!==undefined){if(w==='niste')continue;q=w==='jumatate'||w==='jumate'||w==='sfert'?(q&&q!==1&&/ si /.test(t.slice(Math.max(0,i-14),i))?q+n:n):q!==null&&/^[a-z]/.test(w)&&q>=20&&q>n?q+n:n;continue}
+    if(w==='suta'||w==='sute'){q=(q||1)*100;continue}
+    const z=UN.find(x=>x[0].test(w));if(z){u=z;continue}
+    if(w===','){q=u=null;continue}
+    if(!skip.test(w)&&w.length>2)lost.push(w);
+    if(!/^(de|cam|vreo|si)$/.test(w))q=u=null;
+  }
+  return{out,lost};
+}
+const MEALN=[/mic(ul)? dejun|\bdejun|dimineat/,/pranz/,/gustar/,/\bcin(a|ei)\b|seara/],MN=['micul dejun','prânz','gustare','cină'],MA=['micul dejun','prânzul','gustarea','cina'];
+const slot=t=>MEALN.findIndex(r=>r.test(t));
+const mins=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const goal=()=>{const k=kg();return{T:Math.round(k*41/50)*50,P:Math.round(k*2/5)*5}};
+const xsum=(f,j)=>(f.x||[]).reduce((s,a)=>s+num(a[j]),0);
+const total=f=>{const c=dish(f);return{k:c.reduce((s,m,i)=>s+(f.ate[i]?m[2]:0),0)+(f.ate[4]?270:0)+xsum(f,'k'),p:c.reduce((s,m,i)=>s+(f.ate[i]?m[3]:0),0)+(f.ate[4]?34:0)+xsum(f,'p')}};
+const left=f=>{const S=sched(now()),c=dish(f);return M.map((m,i)=>({i,t:S.m[i],n:m[0],d:c[i][0],k:c[i][2],p:c[i][3]})).filter(x=>!f.ate[x.i]&&!f.rep[x.i]).concat(f.ate[4]?[]:[{i:4,t:S.su,n:'Shake',d:'shake cu proteină',k:270,p:34}]).sort((a,b)=>a.t-b.t)};
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+const extra=(k,p)=>p>35?'200 g de brânză de vaci cu 2 felii de pâine':p>18?'2 ouă fierte și un iaurt':k>450?'un sandviș cu șuncă, o banană și un pahar de lapte':'o banană și un pumn de nuci';
+function advice(f){
+  const {T,P}=goal(),a=total(f),n=mins(),L=left(f),F=L.filter(x=>x.t>=n-60),past=L.filter(x=>x.t<n-60&&x.i<4);
+  const dk=T-a.k-F.reduce((s,x)=>s+x.k,0),dp=P-a.p-F.reduce((s,x)=>s+x.p,0);let r='';
+  if(F.length){const x=F[0];r+=`${x.t<=n+30?'Acum urmează':'Urmează la '+hm(x.t)} ${lc(x.n==='Shake'?x.d:x.n+': '+x.d)}, circa ${x.k} kcal și ${x.p} g proteine.`}
+  if(dk>300||dp>15)r+=` ${F.length?'Pe lângă asta, mai':'Mai'} pune ${extra(dk,dp)}, ca să ajungi la țintă.`;
+  else if(dk<-350)r+=F.length?' Ai luat destul până acum, așa că poți face porțiile rămase mai mici.'+(P>a.p+20?' Nu sări peste proteine.':''):' Ai trecut puțin peste țintă. Nu-i nimic, mâine mănânci normal.';
+  else if(!F.length)r+=' Ai mâncat cât trebuie azi. Odihnește-te bine.';
+  if(past.length&&!a.k)r+=` Nu mi-ai spus nimic despre ${past.map(x=>MA[x.i]).join(' și ')}.`;
+  return r.trim();
+}
+const sofar=f=>{const a=total(f),g=goal();return`Până acum ai ${a.k} kcal din ${g.T} și ${a.p} g proteine din ${g.P}.`};
+function judge(f){
+  const a=total(f),{T,P}=goal(),n=mins(),S=sched(now()),c=dish(f);
+  if(!a.k)return'Nu mi-ai spus încă ce ai mâncat azi. Zi-mi, de exemplu: am mâncat 3 ouă și 2 felii de pâine. '+advice(f);
+  let ek=0,ep=0;c.forEach((m,i)=>{if(S.m[i]<=n-30){ek+=m[2];ep+=m[3]}});if(S.su<=n-30){ek+=270;ep+=34}ek=Math.min(ek,T);ep=Math.min(ep,P);
+  const lowK=a.k<ek-350,lowP=a.p<ep-20,hiK=a.k>T+300;
+  let r=hiK?'Ai mâncat mai mult decât ținta de azi. O zi nu strică nimic.':lowK&&lowP?'Ești în urmă și la calorii, și la proteine. Pentru mușchi trebuie să mănânci mai mult.':lowP?'La calorii stai bine, dar ai prea puține proteine pentru sală.':lowK?'La proteine stai bine, dar ai mâncat cam puțin. Fără calorii nu crești.':'Da, ai mâncat bine pentru sală până acum.';
+  const x=f.x||[];if(x.length>1&&!x.some(y=>y.l)&&!f.ate.slice(0,4).some(Boolean))r+=' Îți lipsește o legumă sau un fruct.';
+  return r+' '+sofar(f)+' '+advice(f);
+}
+let lastF=null;
+const keepF=f=>{lastF=JSON.stringify(items['f-'+day()]||null);put('f-'+day(),f)};
+function answer(raw){
+  const t=norm(raw),f=fd(now()),W0=now(),S=sched(W0),has=r=>r.test(t);
+  if(has(/^(salut|buna|hei|servus|noroc)( ziua| seara| dimineata)?( ,| \?)?$/))return'Salut! Spune-mi ce ai mâncat și îți zic ce mai trebuie.';
+  if(has(/anuleaza|sterge|gresit|scoate ultim/)){if(lastF===null)return'Nu am ce să anulez. Poți șterge mâncarea din ecranul Mâncare.';const o=JSON.parse(lastF);lastF=null;put('f-'+day(),o||{...fd(now()),x:[],rep:[0,0,0,0],ate:[0,0,0,0,0,0]});return'Am scos ultima notare. '+sofar(fd(now()))}
+  const neg=/\b(nu|n) (am|mi am)( mai)? (mancat|baut|luat)|\bnam (mancat|baut|luat)/,ask=has(/\?|pot sa|am voie|vreau|as vrea|e bine sa|e ok sa|cate calorii (are|au)|cate proteine (are|au)|ce (sa )?(mai )?(mananc|manc|trebuie)/);
+  const did=has(/\bam( mai)? (mancat|baut|luat|bagat|servit)|mancat/)&&!ask;
+  const t2=t.split(/ , | dar /).filter(c=>!neg.test(c)).join(' , '),{out,lost}=foods(t2);
+  const crea=has(/creatin/);
+  if(crea&&did&&!neg.test(t)&&!out.length){f.ate[5]=1;keepF(f);return'Bravo, am bifat creatina pe azi. Bea și un pahar mare de apă.'}
+  if(crea)return`Creatina: 3-5 g pe zi, cam o linguriță, în fiecare zi. ${f.ate[5]?'Azi ai luat-o deja.':'Azi o iei la '+hm(S.su)+(S.tr?', după antrenament, odată cu shake-ul.':', la gustare.')} Dacă uiți o zi, nu dubla doza.`;
+  if(has(/antren|exerciti|\bsala\b|ce lucrez/)&&!did&&!out.length)return W0>4?'Azi ai pauză. Mușchii cresc când te odihnești. Luni începi cu pieptul și tricepsul.':doneToday()?'Ai terminat antrenamentul de azi. Bravo! '+advice(f):`Azi, la ${hm(S.tr)}, ai ${lc(WN[W0])}: ${W[W0].map(x=>lc(E[x].n)).join(', ')}.`;
+  // shake-ul din plan
+  const shk=out.length===1&&out[0].n==='Shake cu proteină';
+  if(shk&&did&&!f.ate[4]){f.ate[4]=1;if(crea)f.ate[5]=1;keepF(f);return'Am bifat shake-ul, 34 g proteine. '+sofar(f)+' '+advice(f)}
+  const cust=/(\d+)(?: de)? (?:kcal|calorii)/.exec(t2);
+  if(!out.length&&cust&&!ask){const p=/(\d+)(?: de)?(?: g| gr| grame)?(?: de)? protein/.exec(t2);out.push({n:lost.filter(w=>!/kcal|calori|protein/.test(w)).join(' ').slice(0,40)||'Altă mâncare',g:0,k:Math.min(+cust[1],5000),p:p?Math.min(+p[1],300):0,l:0,s:1});lost.length=0}
+  if(out.length&&ask){const k=out.reduce((s,x)=>s+x.k,0),p=out.reduce((s,x)=>s+x.p,0),a=total(f),g=goal(),r=g.T-a.k;return`${out.map(x=>x.n+(x.g?' ('+x.g+' g)':'')).join(', ')}: circa ${k} kcal și ${p} g proteine. ${!has(/pot|voie|vreau|vrea|bine|ok/)?'':k<=r+150?'Da, încape în ce mai ai azi.':'Poți, dar treci peste ținta de azi. Ia o porție mai mică.'}${k>250&&p<k/40?' Are puține proteine, așa că pune lângă și carne, ouă sau iaurt.':''}`}
+  if(out.length){
+    let i=slot(t2);if(i<0&&out.reduce((s,x)=>s+x.k,0)>=300){const y=left(f).filter(x=>x.i<4&&Math.abs(x.t-mins())<=90).sort((a,b)=>Math.abs(a.t-mins())-Math.abs(b.t-mins()))[0];if(y)i=y.i}
+    f.x=[...(f.x||[]),...out.map(x=>({n:x.n,g:x.g,k:x.k,p:x.p,l:x.l,at:Date.now()}))].slice(-60);
+    if(i>=0){f.rep[i]=1;f.ate[i]=0}
+    keepF(f);const k=out.reduce((s,x)=>s+x.k,0),p=out.reduce((s,x)=>s+x.p,0),un=lost.filter(w=>!/^\d/.test(w));
+    return`Am notat${i>=0?' la '+MN[i]:''}: ${out.map(x=>lc(x.n)+(x.g?' '+x.g+(/lapte|chefir|suc|bere|vin|cafea|ceai|apă|shake/i.test(x.n)&&!/orez/i.test(x.n)?' ml':' g'):'')).join(', ')}. Asta înseamnă circa ${k} kcal și ${p} g proteine.${un.length?' N-am înțeles: '+un.slice(0,4).join(', ')+'.':''} ${sofar(f)} ${advice(f)}`;
+  }
+  const i=slot(t);
+  if(i>=0&&neg.test(t))return`Nu-i nimic. La ${MN[i]} aveai ${lc(dish(f)[i][0])}. Dacă ți-e foame, mănânc-o acum. ${sofar(f)}`;
+  if(i>=0&&did){f.ate[i]=1;f.rep[i]=0;keepF(f);return`Am bifat ${MA[i]} din plan: ${lc(dish(f)[i][0])}. Dacă ai mâncat altceva, zi „anulează” și spune-mi ce. ${sofar(f)} ${advice(f)}`}
+  if(i>=0){const m=dish(f)[i];return`La ${MN[i]}, la ${hm(S.m[i])}, ai ${lc(m[0])}: ${m[1]}. Circa ${m[2]} kcal și ${m[3]} g proteine.`}
+  if(has(/shake|proteina/)&&!has(/cat|cate/))return f.ate[4]?'Shake-ul de azi e bifat. Unul pe zi e destul.':`Shake-ul îl bei la ${hm(S.su)}${S.tr?', după antrenament':''}: o măsură de praf în 300 ml lapte.`;
+  if(has(/mancat (bine|ok|destul|corect|prost|prea)|cum (am mancat|stau|ma descurc)|e bine|e ok|bine azi/))return judge(f);
+  if(has(/ce am mancat|ce mi ai notat/)){const l=[...dish(f).filter((_,j)=>f.ate[j]).map(m=>lc(m[0])),...(f.ate[4]?['shake']:[]),...(f.x||[]).map(x=>lc(x.n))];return l.length?`Azi ai mâncat: ${l.join(', ')}. ${sofar(f)}`:'Azi nu mi-ai spus încă nimic.'}
+  if(!(did&&lost.length)&&has(/\b(ce|cat|cate|mai trebuie|foame|urmeaza|raman|ramas)\b/))return sofar(f)+' '+advice(f);
+  if(neg.test(t))return'Atunci hai să mănânci ceva. '+advice(f);
+  if(did&&lost.length)return`Nu cunosc „${lost.slice(0,4).join(' ')}”. Spune-mi cu alte cuvinte sau direct caloriile, de exemplu: ${lost[0]}, 400 de calorii.`;
+  return'N-am înțeles. Spune-mi ce ai mâncat, de exemplu: la prânz am mâncat 200 de grame de pui cu orez. Sau întreabă-mă: ce mai trebuie să mănânc?';
+}
+// ---------- Voce și conversație
+let chat=load('chat',[]),talk=load('talk',1),rec=null,hear=false,novoice=load('novoice',0);
+function speak(t){if(!talk||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/kcal/g,'calorii').replace(/(\d) g\b/g,'$1 grame').replace(/(\d) ml\b/g,'$1 mililitri'));u.lang='ro-RO';const v=speechSynthesis.getVoices().find(v=>/^ro/i.test(v.lang));if(v)u.voice=v;u.onstart=()=>$('#ava')?.classList.add('on');u.onend=u.onerror=()=>$('#ava')?.classList.remove('on');speechSynthesis.speak(u)}catch{}}
+function tell(t){t=t.trim().slice(0,400);if(!t)return;const r=answer(t);chat=[{q:t,r,at:Date.now()},...chat].slice(0,30);save('chat',chat);draw();scrollTo(0,0);$('#bub')?.classList.add('pop');speak(r)}
+const kbd=()=>{const i=$('#say');i?.focus();say('Apasă microfonul de pe tastatură, vorbește, apoi apasă Trimite.')};
+function listen(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(hear){rec?.stop();return}
+  if(!R||novoice)return kbd();
+  try{window.speechSynthesis?.cancel();const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}catch{}
+  let txt='',err='';rec=new R();rec.lang='ro-RO';rec.interimResults=true;rec.maxAlternatives=1;
+  const done=()=>{if(!hear)return;hear=false;$('#mic')?.classList.remove('on');if($('#mict'))$('#mict').textContent='Vorbește';if(txt)tell(txt);else if(err&&err!=='no-speech'&&err!=='aborted'){if(/service|language|audio/.test(err)){novoice=1;save('novoice',1)}say(err==='not-allowed'?'Microfonul nu are voie aici. Folosește microfonul de pe tastatură.':'Vocea directă nu merge aici. Folosește microfonul de pe tastatură.');$('#say')?.focus()}else say('Nu te-am auzit. Mai încearcă o dată.')};
+  rec.onresult=e=>{txt=[...e.results].map(r=>r[0].transcript).join(' ');const i=$('#say');if(i)i.value=txt};
+  rec.onerror=e=>{err=e.error||'x'};rec.onend=done;
+  try{rec.start();hear=true;$('#mic').classList.add('on');$('#mict').textContent='Te ascult...';setTimeout(()=>{if(hear)rec.stop()},20000);setTimeout(()=>{if(hear&&!txt&&err)done()},3000)}catch{hear=false;kbd()}
+}
+V.ask=()=>{const c=chat[0];return `<header><div class="in"><h1>Asistentul tău</h1><div class="duo"><svg id="ava" viewBox="-13 -18 26 32" aria-hidden="true">${FACE}<ellipse class="mou" cx="0" cy="7" rx="2.2" ry="1.7" fill="#4a1712"/></svg><p id="bub" role="status">${esc(c&&day(new Date(c.at))===day()?c.r:'Salut! Spune-mi ce ai mâncat și îți zic cât ai luat și ce mai trebuie.')}</p></div>
+<button id="mic" data-a="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span id="mict">Vorbește</span></button></div></header>
+<div class="in"><form id="ff"><input id="say" autocomplete="off" enterkeyhint="send" maxlength="400" placeholder="Am mâncat 3 ouă și 2 felii de pâine" aria-label="Scrie sau dictează"><button class="main">Trimite</button></form>
+<div class="chips">${['Ce mănânc acum?','Am mâncat bine azi?','Ce antrenament am azi?','Ce am mâncat azi?'].map(x=>`<button class="sec" data-a="chip">${x}</button>`).join('')}</div>
+<div class="act"><button class="sec" data-a="voice">${talk?'Voce: pornită':'Voce: oprită'}</button>${chat.length?'<button class="sec" data-a="wipe">Șterge tot</button>':''}</div>
+${chat.map(m=>`<div class="ms"><p class="me">${esc(m.q)}</p><p class="it">${esc(m.r)}</p></div>`).join('')||'<h2>Poți să-i zici</h2><ul><li>La prânz am mâncat 200 de grame de pui cu orez și salată</li><li>Am mâncat micul dejun</li><li>Am băut shake-ul, am luat creatina</li><li>Pot să mănânc o shaorma?</li><li>Anulează</li></ul>'}
+<p class="mut">Caloriile sunt estimate după porții obișnuite. Spune gramele ca să fie mai exact. Nu ține loc de medic sau nutriționist.</p></div>`};
+Object.assign(A,{mic(){listen()},chip(_,b){tell(b.textContent)},voice(){talk=talk?0:1;save('talk',talk);if(!talk)window.speechSynthesis?.cancel();draw()},wipe(){const o=chat;chat=[];save('chat',chat);draw();say('Conversație ștearsă.',()=>{chat=o;save('chat',o);draw()})},
+unx(i){const f=fd(sel),o=JSON.parse(JSON.stringify(f));f.x.splice(+i,1);put('f-'+day(dt(sel)),f);const d=day(dt(sel));draw();say('Șters.',()=>{put('f-'+d,o);draw()})}});
+addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ff'){const v=$('#say').value;$('#say').value='';$('#say').blur();tell(v)}});
 if(started()&&!W[draft.w]){const ex={};for(const x in draft.ex){const d=draft.ex[x].filter(s=>s[2]).map(s=>[num(s[0]),num(s[1])]);if(d.length)ex[x]=d}put('s-'+Date.now(),{t:'s',w:draft.w,at:Date.now(),ex});fresh(next())}
 draw();requestAnimationFrame(anim);
 navigator.storage?.persist?.().catch(()=>{});
