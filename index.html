@@ -414,7 +414,7 @@ function sched(d){const T=hour(),su=T+75;
   return{m:[480,780,T-90,T+135],tr:T,su}}
 const bought=()=>{const b=load('buy',{});return b.w===day(mon())?b.x||{}:{}};
 function count(){if(!play)return;document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();if(!n)return;(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/600));e.textContent=k<1?Math.round(n*(1-(1-k)**3)):n;if(k<1)requestAnimationFrame(f)})(t0)})}
-const stat=()=>{const s=$('#st');if(s)s.textContent='Totul e salvat doar pe acest telefon. Dacă ștergi aplicația, se șterg și datele.'};
+const stat=()=>{const s=$('#st');if(s)s.textContent='Totul e salvat doar pe acest telefon. Dacă ștergi aplicația, se șterg și datele. Versiunea 3.'};
 function draw(top){
   const old=[...document.querySelectorAll('.dots button')].map(b=>b.style.getPropertyValue('--k')),ob=$('.bar i')?.style.width;
   app.innerHTML=V[tab]();document.body.dataset.w=tab==='food'?'F':tab==='prog'?'P':draft?.w||next();document.body.classList.toggle('still',!play);
@@ -696,6 +696,6 @@ addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ff'){const v=
 if(started()&&!W[draft.w]){const ex={};for(const x in draft.ex){const d=draft.ex[x].filter(s=>s[2]).map(s=>[num(s[0]),num(s[1])]);if(d.length)ex[x]=d}put('s-'+Date.now(),{t:'s',w:draft.w,at:Date.now(),ex});fresh(next())}
 draw();requestAnimationFrame(anim);
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});
 }
 </script></body></html>
